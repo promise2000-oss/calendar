@@ -13,7 +13,6 @@ import {
   PopoverAnchor,
   PopoverContent,
 } from "@/components/ui/popover";
-import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Topbar() {
   const { setQuickCaptureOpen, openItemDetail } = useLifeOS();
@@ -103,7 +102,6 @@ export function Topbar() {
 
       <div className="ml-auto flex items-center gap-2">
         <FocusRunner />
-        <ThemeToggle className="hover:bg-accent" />
 
         <Button onClick={() => setQuickCaptureOpen(true)} className="hidden h-9 md:inline-flex">
           <Icon name="Plus" /> Quick add

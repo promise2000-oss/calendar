@@ -5,6 +5,7 @@ export const NAV = [
   { key: "dashboard", name: "Today", icon: "Sun", hotkey: "d", group: "Plan" },
   { key: "inbox", name: "Inbox", icon: "Inbox", hotkey: "i", group: "Plan" },
   { key: "tasks", name: "Tasks", icon: "ListChecks", hotkey: "t", group: "Plan" },
+  { key: "alarms", name: "Alarms", icon: "AlarmClock", hotkey: "m", group: "Plan" },
   { key: "calendar", name: "Calendar", icon: "CalendarDays", hotkey: "c", group: "Plan" },
   { key: "agenda", name: "Week", icon: "CalendarRange", hotkey: "a", group: "Plan" },
   { key: "projects", name: "Projects", icon: "FolderKanban", hotkey: "p", group: "Plan" },

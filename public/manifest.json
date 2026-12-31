@@ -1,14 +1,14 @@
 {
-  "name": "Life OS",
-  "short_name": "Life OS",
-  "description": "Tasks, habits, journal, calendar, money and notes in one place.",
+  "name": "DAYMARK",
+  "short_name": "DAYMARK",
+  "description": "A calmer place to plan your days, organise what matters and see your progress.",
   "id": "/",
   "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5faf7",
-  "theme_color": "#f5faf7",
+  "background_color": "#0C1635",
+  "theme_color": "#0C1635",
   "categories": [
     "productivity",
     "lifestyle"
@@ -43,6 +43,18 @@
     {
       "name": "Habits",
       "url": "/app/habits"
+    },
+    {
+      "name": "Alarms",
+      "short_name": "Alarms",
+      "description": "Manage scheduled reminders",
+      "url": "/app/alarms",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

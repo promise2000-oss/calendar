@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -39,58 +38,33 @@
 }
 
 :root {
-  color-scheme: light;
-  --radius: 0.5rem;
-  --background: oklch(0.982 0.005 160);
-  --foreground: oklch(0.24 0.022 168);
-  --card: oklch(1 0 0);
-  --card-foreground: var(--foreground);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--foreground);
-  --primary: oklch(0.42 0.085 163);
-  --primary-foreground: oklch(0.985 0.01 160);
-  --secondary: oklch(0.945 0.012 160);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.955 0.008 160);
-  --muted-foreground: oklch(0.47 0.02 165);
-  --accent: oklch(0.94 0.02 160);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.54 0.17 25);
-  --border: oklch(0.898 0.011 160);
-  --input: oklch(0.85 0.014 160);
-  --ring: oklch(0.55 0.09 163);
-  --now: oklch(0.53 0.115 62);
-  --now-fill: oklch(0.8 0.15 80);
-  --mind: #5b4ab4;
-  --network: #0f7490;
-  --growth: #2f68b3;
-  --joy: #8a4874;
-  --sidebar: oklch(0.96 0.009 160);
-}
-
-.dark {
   color-scheme: dark;
-  --background: oklch(0.19 0.014 168);
-  --foreground: oklch(0.94 0.009 160);
-  --card: oklch(0.226 0.016 168);
-  --popover: oklch(0.25 0.018 168);
-  --primary: oklch(0.78 0.11 162);
-  --primary-foreground: oklch(0.2 0.03 168);
-  --secondary: oklch(0.285 0.02 168);
-  --muted: oklch(0.268 0.018 168);
-  --muted-foreground: oklch(0.72 0.018 165);
-  --accent: oklch(0.295 0.024 166);
-  --destructive: oklch(0.71 0.15 24);
-  --border: oklch(0.315 0.018 168);
-  --input: oklch(0.38 0.02 168);
-  --ring: oklch(0.65 0.09 162);
-  --now: oklch(0.82 0.13 80);
-  --now-fill: oklch(0.8 0.15 80);
-  --mind: #aa9df0;
-  --network: #5cbdd8;
-  --growth: #85b2ee;
-  --joy: #d495bd;
-  --sidebar: oklch(0.168 0.013 168);
+  --radius: 0.85rem;
+  --background: #0C1635;
+  --foreground: #EEF3FF;
+  --card: #17264A;
+  --card-foreground: #EEF3FF;
+  --popover: #1B2A52;
+  --popover-foreground: #EEF3FF;
+  --primary: #8294FF;
+  --primary-foreground: #0C1635;
+  --secondary: #23335D;
+  --secondary-foreground: #E1E9FF;
+  --muted: #1C2B53;
+  --muted-foreground: #A9B8D8;
+  --accent: #174C70;
+  --accent-foreground: #DDF9FF;
+  --destructive: #FF718D;
+  --border: #34446E;
+  --input: #40527B;
+  --ring: #22D6F2;
+  --now: #22C8E8;
+  --now-fill: #123E61;
+  --mind: #A78BFA;
+  --network: #22C8E8;
+  --growth: #B8F36B;
+  --joy: #FFB86B;
+  --sidebar: #101D40;
 }
 
 @layer base {
@@ -103,6 +77,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(ellipse at 12% 0%, rgba(83, 104, 245, 0.13), transparent 34%), radial-gradient(ellipse at 94% 10%, rgba(34, 214, 242, 0.09), transparent 30%);
+    background-attachment: fixed;
   }
   h1,
   h2 {
@@ -132,7 +108,7 @@
   }
 }
 
-/* Loading placeholders — visible in both themes without looking like content. */
+/* Loading placeholders tuned for the Midnight Indigo surface. */
 @keyframes skeleton-shimmer {
   100% {
     transform: translateX(100%);
@@ -159,10 +135,7 @@
   animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
 
-.dark .skeleton {
-  background-color: color-mix(in oklab, var(--muted) 88%, white 6%);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--border) 85%, transparent);
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   .skeleton::after {
@@ -407,21 +380,14 @@
 /* A field of one domain's colour, with ink that stays readable on it. Set the
    colour with hue() from lib/site-colors.ts. */
 .flood {
-  --field: oklch(var(--l) var(--c) var(--h));
-  --ink: oklch(0.21 0.035 var(--h));
+  --field: var(--background);
+  --ink: var(--foreground);
   background-color: var(--field);
   color: var(--ink);
-  transition: background-color 500ms ease-out, color 500ms ease-out;
 }
-.dark .flood {
-  --field: oklch(0.215 calc(var(--c) * 0.2) var(--h));
-  --ink: oklch(0.87 calc(var(--c) * 0.8) var(--h));
-}
+
 /* Panels and chips that keep their full colour in the dark theme too. */
-.dark .flood.bright {
-  --field: oklch(calc(var(--l) - 0.06) var(--c) var(--h));
-  --ink: oklch(0.19 0.035 var(--h));
-}
+
 .flood :focus-visible,
 .flood:focus-visible {
   outline: 3px solid var(--ink);
@@ -440,22 +406,31 @@
 .ink-outline:hover {
   background-color: color-mix(in oklab, var(--ink) 10%, transparent);
 }
-/* The domain's colour at full strength, the same in both themes. */
-.vivid {
-  --vivid: oklch(calc(var(--l) - 0.07) calc(var(--c) + 0.03) var(--h));
-}
+/* Restrained domain accents for small indicators and the life wheel. */
+.vivid { --vivid: oklch(calc(var(--l) - 0.035) calc(var(--c) * 0.92) var(--h)); }
 
 @keyframes arrive {
   from { opacity: 0; transform: translateY(-6px) scale(0.97); }
 }
 .arrive { animation: arrive 220ms ease-out; }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-@media (prefers-reduced-motion: reduce) {
-  .arrive { animation: none; }
-  .flood { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .arrive { animation: none; } }
+
+
+/* DAYMARK Electric Indigo compatibility layer.
+   Existing app views that use legacy literal Tailwind colours now resolve to
+   the new semantic theme while individual screens are refined. */
+[class*="bg-[#F3F0E8]"] { background-color: var(--background) !important; }
+[class*="bg-[#FBFAF6]"] { background-color: var(--card) !important; }
+[class*="bg-[#F7F5EF]"], [class*="bg-[#EEEAE1]"] { background-color: var(--sidebar) !important; }
+[class*="bg-[#EAE6DC]"], [class*="bg-[#ECEBE2]"], [class*="bg-[#EAE8DE]"], [class*="bg-[#EEECE3]"] { background-color: var(--secondary) !important; }
+[class*="bg-[#F1F0E8]"], [class*="bg-[#F3F1EA]"] { background-color: var(--muted) !important; }
+[class*="bg-[#777C65]"], [class*="bg-[#626851]"] { background-color: var(--primary) !important; }
+[class*="bg-[#777C65]"][class~="text-white"], [class*="bg-[#626851]"][class~="text-white"] { color: var(--primary-foreground) !important; }
+[class*="bg-[#515943]"]:hover { background-color: color-mix(in oklab, var(--primary) 84%, #17264A) !important; }
+[class*="bg-white/70"], [class*="bg-white/60"], [class*="bg-white/50"] { background-color: color-mix(in oklab, var(--card) 88%, transparent) !important; }
+[class*="text-[#292B27]"], [class*="text-[#393B34]"], [class*="text-[#3B3D35]"] { color: var(--foreground) !important; }
+[class*="text-[#777C65]"], [class*="text-[#626851]"] { color: var(--primary) !important; }
+[class*="text-[#77776E]"], [class*="text-[#858378]"], [class*="text-[#89877D]"], [class*="text-[#929084]"], [class*="text-[#918F84]"], [class*="text-[#969286]"], [class*="text-[#99968B]"], [class*="text-[#A09C91]"], [class*="text-[#A29F94]"], [class*="text-[#6F7065]"] { color: var(--muted-foreground) !important; }
+[class*="border-[#E5E0D5]"], [class*="border-[#DED9CE]"], [class*="border-[#E8E3D9]"], [class*="border-[#EAE6DC]"], [class*="border-[#E2E0D5]"] { border-color: var(--border) !important; }
+[class*="ring-[#777C65]"] { --tw-ring-color: var(--ring) !important; }

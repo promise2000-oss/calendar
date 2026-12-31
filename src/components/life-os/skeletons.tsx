@@ -136,6 +136,8 @@ export function SkeletonBody({ view }: { view: ViewKey }): React.ReactNode {
           <Bone className="mt-6 h-[calc(50vh+3rem)] rounded-lg" />
         </div>
       );
+    case "alarms":
+      return <div className="grid gap-6 lg:grid-cols-2"><PanelBones rows={3} /><PanelBones rows={4} /></div>;
     case "settings":
       return times(4, (i) => <PanelBones key={i} rows={i === 2 ? 2 : 4} />);
     case "dashboard":
@@ -173,7 +175,7 @@ const DOMAIN_PANELS: Partial<Record<ViewKey, number>> = { network: 1, growth: 1,
 export function ViewSkeleton({ view, selectedProjectId }: Pick<Place, "view" | "selectedProjectId">) {
   if (view === "projects" && selectedProjectId) return <ProjectBones />;
   if (view === "journal") return <SkeletonBody view={view} />;
-  const domain = !["dashboard", "inbox", "tasks", "calendar", "agenda", "projects", "habits", "focus", "sanctuary", "reviews", "insights", "graph", "all", "settings"].includes(view);
+  const domain = !["dashboard", "inbox", "tasks", "alarms", "calendar", "agenda", "projects", "habits", "focus", "sanctuary", "reviews", "insights", "graph", "all", "settings"].includes(view);
   const dated = view === "dashboard" || view === "calendar" || view === "agenda"; // titled with today's date
   return (
     <div className={cn("space-y-6", view === "dashboard" && "lg:space-y-8", view === "settings" && "max-w-3xl")} aria-busy="true" aria-label="Loading">

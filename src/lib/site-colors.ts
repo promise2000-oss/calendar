@@ -1,18 +1,16 @@
 import type { CSSProperties } from "react";
 import type { DomainKey } from "./constants";
 
-// Bolder relatives of the app's domain colours, for the public pages.
-// [hue, lightness, chroma] in OKLCH. `.flood` in globals.css turns them into a
-// background with readable ink on it, in both themes.
+// Saturated domain colours: each life area has a distinct, recognisable signal.
 const COLORS: Record<DomainKey, [number, number, number]> = {
-  time_action: [82, 0.86, 0.165],
-  network: [212, 0.83, 0.115],
-  admin: [120, 0.88, 0.17],
-  growth: [256, 0.78, 0.115],
-  wealth: [156, 0.84, 0.15],
-  creativity: [350, 0.81, 0.12],
-  health: [30, 0.78, 0.14],
-  mind_soul: [293, 0.77, 0.12],
+  time_action: [250, 0.79, 0.18],
+  network: [188, 0.78, 0.17],
+  admin: [212, 0.78, 0.17],
+  growth: [128, 0.82, 0.18],
+  wealth: [158, 0.78, 0.16],
+  creativity: [43, 0.83, 0.17],
+  health: [10, 0.77, 0.18],
+  mind_soul: [285, 0.79, 0.18],
 };
 
 export function hue(key: DomainKey): CSSProperties {

@@ -1,95 +1,130 @@
 import Link from "next/link";
 import Image from "next/image";
-import { GitFork, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/life-os/life-wheel";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { FEATURES } from "@/lib/features";
-import { forkUrl, repoStats } from "@/lib/github";
 import { siteConfig } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const count = new Intl.NumberFormat("en", { notation: "compact" });
-
-/** Sits on a `.flood`, so it borrows its ink. */
-export async function SiteHeader() {
-  const stats = await repoStats();
+export function SiteHeader() {
   return (
-    <header className="relative z-10">
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-4 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5 rounded font-display text-xl font-semibold">
-          <span className="rounded-full bg-[oklch(0.2_0.03_168)] p-1"><Logo className="size-7" /></span> Life OS
+    <header className="sticky top-0 z-40 border-b border-[#34446E]/80 bg-[#0C1635]/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-[4.5rem] max-w-[1320px] items-center gap-5 px-5 sm:px-8">
+        <Link href="/" aria-label="DAYMARK home" className="flex shrink-0 items-center gap-2.5 rounded font-display text-xl font-semibold tracking-[-0.035em] text-[#EEF3FF]">
+          <Logo className="size-8" />
+          <span>DAYMARK</span>
         </Link>
-        <nav aria-label="Main" className="ml-auto flex items-center gap-1 text-[15px] font-medium sm:gap-2">
-          {[["/#play", "Play with it"], ["/#yours", "Make it yours"], ["/#fork", "Run it"]].map(([href, name]) => (
-            <Link key={href} href={href} className="hidden rounded-md px-3 py-2 underline-offset-4 hover:underline lg:block">{name}</Link>
-          ))}
-          <a href={siteConfig.repositoryUrl} className="flex items-center gap-1.5 rounded-md px-3 py-2 underline-offset-4 hover:underline">
-            GitHub
-            {!!stats?.stars && <span className="hidden items-center gap-1 tabular-nums min-[380px]:flex" aria-label={`${stats.stars} stars`}><Star className="size-4 fill-current" aria-hidden />{count.format(stats.stars)}</span>}
-          </a>
-          <ThemeToggle className="hover:bg-[color-mix(in_oklab,var(--ink)_10%,transparent)]" />
-          <Link href="/app" prefetch={false} className="ink-outline whitespace-nowrap rounded-lg px-3.5 py-1.5">Sign in</Link>
+
+        <nav aria-label="Main" className="ml-auto flex items-center gap-1 text-sm font-medium sm:gap-2">
+          <Link href="/#experience" className="hidden rounded-md px-3 py-2 text-[#A9B8D8] transition-colors hover:bg-[#23335D] hover:text-[#EEF3FF] sm:block">How it works</Link>
+          <Link href="/#features" className="hidden rounded-md px-3 py-2 text-[#A9B8D8] transition-colors hover:bg-[#23335D] hover:text-[#EEF3FF] md:block">What you can do</Link>
+          <Link href="/#faq" className="hidden rounded-md px-3 py-2 text-[#A9B8D8] transition-colors hover:bg-[#23335D] hover:text-[#EEF3FF] lg:block">FAQ</Link>
+          <Link href="/login" className="hidden rounded-md px-3 py-2 text-[#A9B8D8] transition-colors hover:text-[#EEF3FF] sm:block">Sign in</Link>
+          <Link href="/app" className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#8294FF] px-4 text-xs font-semibold text-[#0C1635] transition-colors hover:bg-[#7789F7] sm:px-4 sm:text-sm">
+            Get started <ArrowUpRight className="size-3.5" aria-hidden />
+          </Link>
         </nav>
       </div>
     </header>
   );
 }
 
-export async function ForkButton({ outline }: { outline?: boolean }) {
-  const stats = await repoStats();
+export function ForkButton({ outline }: { outline?: boolean }) {
   return (
-    <a href={forkUrl} className={cn("inline-flex h-12 items-center gap-2.5 rounded-lg px-5 font-semibold", outline ? "ink-outline" : "ink-button")}>
-      <GitFork className="size-5" aria-hidden /> Fork on GitHub
-      {!!stats?.forks && <span className="tabular-nums opacity-85" aria-label={`${stats.forks} forks so far`}>{count.format(stats.forks)}</span>}
-    </a>
+    <Link
+      href="/app"
+      className={cn(
+        "group inline-flex h-12 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors",
+        outline
+          ? "border border-[#40527B] bg-[#17264A] text-[#E6EDFF] hover:bg-[#23335D]"
+          : "bg-[#8294FF] text-[#0C1635] hover:bg-[#7789F7]"
+      )}
+    >
+      Open DAYMARK <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+    </Link>
   );
 }
 
 export function SiteFooter() {
+  const publicFeatures = FEATURES.filter((feature) => feature.slug !== "self-hosted");
   return (
-    <footer className="mx-auto grid max-w-7xl gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1fr_2fr]">
-      <div>
-        <p className="flex items-center gap-2.5 font-display text-lg font-semibold"><Logo /> Life OS</p>
-        <p className="mt-3 max-w-xs text-muted-foreground">MIT licensed. Use it, change it, share it.</p>
+    <footer className="border-t border-[#34446E] bg-[#0C1635]">
+      <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_1fr] md:py-14">
+        <div className="max-w-sm">
+          <Link href="/" aria-label="DAYMARK home" className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.03em] text-[#EEF3FF]">
+            <Logo className="size-7" /> DAYMARK
+          </Link>
+          <p className="mt-4 max-w-xs text-sm leading-7 text-[#A9B8D8]">
+            A calmer place to organise your days, keep your plans close and see the progress you are making.
+          </p>
+          <p className="mt-6 text-[11px] text-[#8193B8]">Make room for what matters.</p>
+        </div>
+
+        <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
+          <div>
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8193B8]">Explore</p>
+            <div className="flex flex-col items-start gap-2.5">
+              <Link href="/#experience" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">How it works</Link>
+              <Link href="/#features" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">Features</Link>
+              <Link href="/#faq" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">FAQ</Link>
+            </div>
+          </div>
+          <div>
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8193B8]">Features</p>
+            <div className="flex flex-col items-start gap-2.5">
+              {publicFeatures.slice(0, 4).map((feature) => (
+                <Link key={feature.slug} href={`/features/${feature.slug}`} className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">
+                  {feature.nav}
+                </Link>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8193B8]">Your space</p>
+            <div className="flex flex-col items-start gap-2.5">
+              <Link href="/app" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">Open DAYMARK</Link>
+              <Link href="/login" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">Sign in</Link>
+              <Link href="/features/self-hosted" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">Self-hosting</Link>
+            </div>
+          </div>
+        </div>
       </div>
-      <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3">
-        {FEATURES.map((f) => <Link key={f.slug} href={`/features/${f.slug}`} className="hover:underline">{f.nav}</Link>)}
-        <a href={siteConfig.repositoryUrl} className="hover:underline">Source code</a>
-        <a href={`${siteConfig.repositoryUrl}/issues`} className="hover:underline">Report a problem</a>
-      </nav>
+      <div className="border-t border-[#34446E]">
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-2 px-5 py-4 text-[11px] text-[#8193B8] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <span>© {new Date().getFullYear()} DAYMARK</span>
+          <span>Made for a life with many moving parts.</span>
+        </div>
+      </div>
     </footer>
   );
 }
 
-/** A real screenshot in the visitor's theme. `card` picks the closer 4:3 picture made for small frames. */
+/** Product screenshots for feature detail pages, shown in the permanent DAYMARK palette. */
 export function Shot({ name, alt, card, priority, sizes = "(min-width: 1152px) 1088px, 100vw", className }: { name: string; alt: string; card?: boolean; priority?: boolean; sizes?: string; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-black/10 bg-card shadow-[0_24px_60px_-24px_rgb(0_0_0/0.45)] dark:border-white/10", className)}>
-      {(["light", "dark"] as const).map((theme) => (
-        <Image
-          key={theme}
-          src={`/screenshots/${name}${card ? "-card" : ""}-${theme}.webp`}
-          alt={alt}
-          width={card ? 1360 : 2160}
-          height={card ? 1020 : 1350}
-          sizes={sizes}
-          loading={priority ? "eager" : "lazy"}
-          className={cn("w-full", theme === "light" ? "dark:hidden" : "hidden dark:block")}
-        />
-      ))}
+    <div className={cn("overflow-hidden rounded-xl border border-[#34446E] bg-[#17264A] shadow-[0_16px_42px_-28px_rgba(3,9,28,0.28)]", className)}>
+      <Image
+        src={`/screenshots/${name}${card ? "-card" : ""}-light.webp`}
+        alt={alt}
+        width={card ? 1360 : 2160}
+        height={card ? 1020 : 1350}
+        sizes={sizes}
+        priority={priority}
+        className="w-full"
+      />
     </div>
   );
 }
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <div className="divide-y divide-border border-y border-border">
+    <div className="divide-y divide-[#34446E] border-y border-[#34446E]">
       {items.map(({ q, a }) => (
-        <details key={q} className="group py-5 text-lg">
-          <summary className="cursor-pointer list-none font-medium marker:content-none [&::-webkit-details-marker]:hidden">
-            <span className="flex items-baseline justify-between gap-4">{q}<span aria-hidden className="text-xl leading-none text-muted-foreground transition-transform group-open:rotate-45">+</span></span>
+        <details key={q} className="group py-5 text-base">
+          <summary className="cursor-pointer list-none font-medium text-[#E6EDFF] marker:content-none [&::-webkit-details-marker]:hidden">
+            <span className="flex items-baseline justify-between gap-4">{q}<span aria-hidden className="text-xl leading-none text-[#8193B8] transition-transform group-open:rotate-45">+</span></span>
           </summary>
-          <p className="mt-2 max-w-2xl text-base text-muted-foreground">{a}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#A9B8D8]">{a}</p>
         </details>
       ))}
     </div>
