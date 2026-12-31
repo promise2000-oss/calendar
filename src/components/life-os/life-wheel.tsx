@@ -22,7 +22,7 @@ export function slice(i: number, inner: number, outer: number, gap: number) {
 export function Logo({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      {DOMAINS.map((d, i) => <path key={d.key} d={slice(i, 17, 48, 6)} fill={i === 0 ? "#B77D64" : "#777C65"} />)}
+      {DOMAINS.map((d, i) => <path key={d.key} d={slice(i, 17, 48, 6)} fill={d.color} />)}
     </svg>
   );
 }
