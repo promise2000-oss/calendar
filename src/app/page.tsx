@@ -61,7 +61,7 @@ const software = {
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Any, in a web browser",
       isAccessibleForFree: true,
-      featureList: FEATURES.map((feature) => feature.nav),
+      featureList: FEATURES.filter((feature) => feature.slug !== "self-hosted").map((feature) => feature.nav),
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
   ],
