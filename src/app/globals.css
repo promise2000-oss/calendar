@@ -38,33 +38,33 @@
 }
 
 :root {
-  color-scheme: light;
-  --radius: 0.7rem;
-  --background: #F3F0E8;
-  --foreground: #292B27;
-  --card: #FBFAF6;
-  --card-foreground: #292B27;
-  --popover: #FBFAF6;
-  --popover-foreground: #292B27;
-  --primary: #777C65;
-  --primary-foreground: #FBFAF6;
-  --secondary: #EAE6DC;
-  --secondary-foreground: #292B27;
-  --muted: #ECE8DF;
-  --muted-foreground: #77776E;
-  --accent: #E9E6DD;
-  --accent-foreground: #292B27;
-  --destructive: #A65D4F;
-  --border: #E5E0D5;
-  --input: #D8D2C6;
-  --ring: #777C65;
-  --now: #B77D64;
-  --now-fill: #E9D8CB;
-  --mind: #8B7D8A;
-  --network: #87928E;
-  --growth: #7D8875;
-  --joy: #A18A8B;
-  --sidebar: #EEEAE1;
+  color-scheme: dark;
+  --radius: 0.85rem;
+  --background: #0C1635;
+  --foreground: #EEF3FF;
+  --card: #17264A;
+  --card-foreground: #EEF3FF;
+  --popover: #1B2A52;
+  --popover-foreground: #EEF3FF;
+  --primary: #5368F5;
+  --primary-foreground: #F4F6FF;
+  --secondary: #23335D;
+  --secondary-foreground: #E1E9FF;
+  --muted: #1C2B53;
+  --muted-foreground: #A9B8D8;
+  --accent: #174C70;
+  --accent-foreground: #DDF9FF;
+  --destructive: #FF718D;
+  --border: #34446E;
+  --input: #40527B;
+  --ring: #22D6F2;
+  --now: #22C8E8;
+  --now-fill: #123E61;
+  --mind: #A78BFA;
+  --network: #22C8E8;
+  --growth: #B8F36B;
+  --joy: #FFB86B;
+  --sidebar: #101D40;
 }
 
 @layer base {
@@ -77,6 +77,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(ellipse at 12% 0%, rgba(83, 104, 245, 0.13), transparent 34%), radial-gradient(ellipse at 94% 10%, rgba(34, 214, 242, 0.09), transparent 30%);
+    background-attachment: fixed;
   }
   h1,
   h2 {
@@ -106,7 +108,7 @@
   }
 }
 
-/* Quiet loading placeholders on the permanent Linen & Olive surface. */
+/* Loading placeholders tuned for the Midnight Indigo surface. */
 @keyframes skeleton-shimmer {
   100% {
     transform: translateX(100%);
@@ -413,3 +415,21 @@
 .arrive { animation: arrive 220ms ease-out; }
 
 @media (prefers-reduced-motion: reduce) { .arrive { animation: none; } }
+
+
+/* DAYMARK Electric Indigo compatibility layer.
+   Existing app views that use legacy literal Tailwind colours now resolve to
+   the new semantic theme while individual screens are refined. */
+[class*="bg-[#F3F0E8]"] { background-color: var(--background) !important; }
+[class*="bg-[#FBFAF6]"] { background-color: var(--card) !important; }
+[class*="bg-[#F7F5EF]"], [class*="bg-[#EEEAE1]"] { background-color: var(--sidebar) !important; }
+[class*="bg-[#EAE6DC]"], [class*="bg-[#ECEBE2]"], [class*="bg-[#EAE8DE]"], [class*="bg-[#EEECE3]"] { background-color: var(--secondary) !important; }
+[class*="bg-[#F1F0E8]"], [class*="bg-[#F3F1EA]"] { background-color: var(--muted) !important; }
+[class*="bg-[#777C65]"], [class*="bg-[#626851]"] { background-color: var(--primary) !important; }
+[class*="bg-[#515943]"]:hover { background-color: color-mix(in oklab, var(--primary) 84%, #17264A) !important; }
+[class*="bg-white/70"], [class*="bg-white/60"], [class*="bg-white/50"] { background-color: color-mix(in oklab, var(--card) 88%, transparent) !important; }
+[class*="text-[#292B27]"], [class*="text-[#393B34]"], [class*="text-[#3B3D35]"] { color: var(--foreground) !important; }
+[class*="text-[#777C65]"], [class*="text-[#626851]"] { color: var(--primary) !important; }
+[class*="text-[#77776E]"], [class*="text-[#858378]"], [class*="text-[#89877D]"], [class*="text-[#929084]"], [class*="text-[#918F84]"], [class*="text-[#969286]"], [class*="text-[#99968B]"], [class*="text-[#A09C91]"], [class*="text-[#A29F94]"], [class*="text-[#6F7065]"] { color: var(--muted-foreground) !important; }
+[class*="border-[#E5E0D5]"], [class*="border-[#DED9CE]"], [class*="border-[#E8E3D9]"], [class*="border-[#EAE6DC]"], [class*="border-[#E2E0D5]"] { border-color: var(--border) !important; }
+[class*="ring-[#777C65]"] { --tw-ring-color: var(--ring) !important; }
