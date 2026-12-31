@@ -29,6 +29,22 @@ export function SiteHeader() {
   );
 }
 
+export function ForkButton({ outline }: { outline?: boolean }) {
+  return (
+    <Link
+      href="/app"
+      className={cn(
+        "group inline-flex h-12 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors",
+        outline
+          ? "border border-[#D8D2C6] bg-[#FBFAF6] text-[#393B34] hover:bg-[#EAE6DC]"
+          : "bg-[#626851] text-[#FBFAF6] hover:bg-[#515943]"
+      )}
+    >
+      Open DAYMARK <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+    </Link>
+  );
+}
+
 export function SiteFooter() {
   const publicFeatures = FEATURES.filter((feature) => feature.slug !== "self-hosted");
   return (
