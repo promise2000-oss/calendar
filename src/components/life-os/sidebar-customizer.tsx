@@ -142,12 +142,12 @@ export function SidebarCustomizer({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88dvh] max-w-2xl overflow-hidden p-0">
+      <DialogContent className="flex max-h-[88dvh] min-h-0 max-w-2xl flex-col overflow-hidden p-0">
         <DialogHeader className="border-b border-border px-5 py-4 pr-12 text-left sm:px-6">
           <DialogTitle>Customise your sidebar</DialogTitle>
           <DialogDescription>Create your own sections and links, or remove and rearrange anything you no longer need. Changes are saved to your account.</DialogDescription>
         </DialogHeader>
-        <div className="min-h-0 space-y-5 overflow-y-auto px-5 py-4 sm:px-6">
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain touch-pan-y px-5 py-4 sm:px-6">
           {draft.map((section, sectionIndex) => (
             <section key={section.id} className="rounded-xl border border-border p-3 sm:p-4">
               <div className="flex items-center gap-2">
