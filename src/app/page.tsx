@@ -42,10 +42,6 @@ const FAQ = [
     q: "Does DAYMARK work offline?",
     a: "Not yet. DAYMARK currently requires an internet connection. Offline access is not available at this time.",
   },
-  {
-    q: "Is my information end-to-end encrypted?",
-    a: "No. DAYMARK does not currently provide end-to-end encryption. The server and database operator can access stored information. For data that must remain under your control, you can run your own hosted instance.",
-  },
 ];
 
 const software = {
@@ -65,8 +61,6 @@ const software = {
       applicationCategory: "LifestyleApplication",
       operatingSystem: "Any, in a web browser",
       isAccessibleForFree: true,
-      license: `${siteConfig.repositoryUrl}/blob/main/LICENSE`,
-      sameAs: siteConfig.repositoryUrl,
       featureList: FEATURES.map((feature) => feature.nav),
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
