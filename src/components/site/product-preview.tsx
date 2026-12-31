@@ -47,7 +47,7 @@ export function WorkspacePreview() {
       <div className="relative overflow-hidden rounded-[22px] border border-[#34446E] bg-[#17264A] shadow-[0_28px_80px_-48px_rgba(3,9,28,0.42)] sm:rounded-[26px]">
         <div className="flex h-12 items-center justify-between border-b border-[#23335D] px-4 sm:h-14 sm:px-5">
           <div className="flex items-center gap-2.5">
-            <span className="grid size-6 place-items-center rounded-md bg-[#6377FF] text-[11px] font-semibold text-white">D</span>
+            <span className="grid size-6 place-items-center rounded-md bg-[#8294FF] text-[11px] font-semibold text-[#0C1635]">D</span>
             <span className="font-display text-[13px] font-semibold tracking-[-0.02em] text-[#EEF3FF]">DAYMARK</span>
             <span className="hidden h-4 w-px bg-[#34446E] sm:block" />
             <span className="hidden text-[11px] text-[#A4B2D2] sm:block">Personal workspace</span>
@@ -55,7 +55,7 @@ export function WorkspacePreview() {
           <div className="flex items-center gap-3 text-[#858378]">
             <Search className="size-4" strokeWidth={1.7} aria-hidden />
             <MoreHorizontal className="size-[18px]" aria-hidden />
-            <span className="grid size-7 place-items-center rounded-full bg-[#24345F] text-[10px] font-semibold text-[#6377FF]">A</span>
+            <span className="grid size-7 place-items-center rounded-full bg-[#24345F] text-[10px] font-semibold text-[#8294FF]">A</span>
           </div>
         </div>
 
@@ -76,7 +76,7 @@ export function WorkspacePreview() {
             <div className="mt-7 border-t border-[#34446E] pt-4">
               <p className="px-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#8799BE]">Your areas</p>
               <div className="mt-3 space-y-3 px-2 text-[10px] text-[#858378]">
-                <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#6377FF]" />Growth</p>
+                <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#8294FF]" />Growth</p>
                 <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#FF718D]" />Personal</p>
                 <p className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#22C8E8]" />Work</p>
               </div>
@@ -104,7 +104,7 @@ export function WorkspacePreview() {
                 <div className="mt-3.5 space-y-3.5">
                   {TASKS.map((task) => (
                     <div key={task.title} className="flex items-start gap-2.5">
-                      <span className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border ${task.complete ? "border-[#6377FF] bg-[#6377FF] text-white" : "border-[#53658E] text-transparent"}`}>
+                      <span className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border ${task.complete ? "border-[#8294FF] bg-[#8294FF] text-[#0C1635]" : "border-[#53658E] text-transparent"}`}>
                         <Check className="size-2.5" strokeWidth={3} aria-hidden />
                       </span>
                       <span className="min-w-0">
@@ -114,7 +114,7 @@ export function WorkspacePreview() {
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 flex items-center justify-between border-t border-[#111F43] pt-3 text-[9px] font-medium text-[#6377FF]">
+                <div className="mt-4 flex items-center justify-between border-t border-[#111F43] pt-3 text-[9px] font-medium text-[#8294FF]">
                   <span className="inline-flex items-center gap-1.5"><Plus className="size-3" aria-hidden /> Add a task</span>
                   <span>View all <ArrowUpRight className="ml-0.5 inline size-3" aria-hidden /></span>
                 </div>
@@ -123,7 +123,7 @@ export function WorkspacePreview() {
               <div className="rounded-xl bg-[#1B2A52] p-3.5 sm:p-4">
                 <div className="flex items-center justify-between">
                   <p className="text-[11px] font-semibold text-[#E6EDFF]">This week</p>
-                  <Activity className="size-3.5 text-[#6377FF]" aria-hidden />
+                  <Activity className="size-3.5 text-[#8294FF]" aria-hidden />
                 </div>
                 <p className="mt-3 font-display text-2xl font-semibold tracking-[-0.04em] text-[#EEF3FF]">Steady</p>
                 <p className="mt-0.5 text-[9px] leading-4 text-[#858378]">Small steps add up.</p>
@@ -141,7 +141,7 @@ export function WorkspacePreview() {
                     <span className="font-semibold tabular-nums text-[#DEE7FF]">4 / 5</span>
                   </div>
                   <div className="mt-2 h-1 overflow-hidden rounded-full bg-[#30416D]">
-                    <div className="h-full w-4/5 rounded-full bg-[#6377FF]" />
+                    <div className="h-full w-4/5 rounded-full bg-[#8294FF]" />
                   </div>
                 </div>
               </div>
@@ -149,7 +149,7 @@ export function WorkspacePreview() {
 
             <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[#34446E] bg-[#20345E]/65 px-3.5 py-3">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#23335D] text-[#6377FF]">
+                <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#23335D] text-[#8294FF]">
                   <Target className="size-3.5" aria-hidden />
                 </span>
                 <span className="min-w-0">
@@ -199,8 +199,8 @@ export function ProgressPreview() {
             <p className="text-[10px] text-[#858378]">Activity rhythm</p>
             <p className="mt-1 font-display text-2xl font-semibold tracking-[-0.045em] text-[#EEF3FF]">A steady pace</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-[9px] font-medium text-[#6377FF]">
-            <span className="size-1.5 rounded-full bg-[#6377FF]" />
+          <span className="inline-flex items-center gap-1.5 text-[9px] font-medium text-[#8294FF]">
+            <span className="size-1.5 rounded-full bg-[#8294FF]" />
             Activity logged
           </span>
         </div>
@@ -225,7 +225,7 @@ export function ProgressPreview() {
               <span className="w-[82px] shrink-0 text-[10px] font-medium text-[#B8C5E2]">{habit.name}</span>
               <div className="grid flex-1 grid-cols-7 gap-1.5 sm:gap-2">
                 {habit.days.map((done, index) => (
-                  <span key={index} className={`grid aspect-square max-h-6 place-items-center rounded-[5px] ${done ? "bg-[#6377FF] text-white" : "bg-[#23335D] text-transparent"}`}>
+                  <span key={index} className={`grid aspect-square max-h-6 place-items-center rounded-[5px] ${done ? "bg-[#8294FF] text-[#0C1635]" : "bg-[#23335D] text-transparent"}`}>
                     <Check className="size-3" strokeWidth={2.5} aria-hidden />
                   </span>
                 ))}
@@ -237,7 +237,7 @@ export function ProgressPreview() {
 
       <div className="mt-6 flex items-center justify-between border-t border-[#23335D] pt-4 text-[10px]">
         <span className="text-[#858378]">A useful review starts with a clear picture.</span>
-        <span className="inline-flex items-center gap-1 font-semibold text-[#6377FF]">Insights <ArrowUpRight className="size-3" aria-hidden /></span>
+        <span className="inline-flex items-center gap-1 font-semibold text-[#8294FF]">Insights <ArrowUpRight className="size-3" aria-hidden /></span>
       </div>
     </div>
   );
