@@ -65,7 +65,7 @@ export const DOMAINS: DomainMeta[] = [
     short: "Wealth",
     description: "Income, expenses, subscriptions, bills, savings goals, career.",
     icon: "TrendingUp",
-    color: "#6377FF",
+    color: "#8294FF",
     order: 4,
   },
   {
@@ -134,9 +134,9 @@ export const ITEM_TYPES: ItemTypeMeta[] = [
   { type: "task", name: "Task", plural: "Tasks", icon: "CheckSquare", color: "#FFB86B", hasDate: true, completable: true },
   { type: "note", name: "Note", plural: "Notes", icon: "StickyNote", color: "#34C6B2" },
   { type: "journal", name: "Journal", plural: "Journal", icon: "BookHeart", color: "#A78BFA", hasDate: true },
-  { type: "habit", name: "Habit", plural: "Habits", icon: "Repeat", color: "#6377FF" },
+  { type: "habit", name: "Habit", plural: "Habits", icon: "Repeat", color: "#8294FF" },
   { type: "event", name: "Event", plural: "Events", icon: "Calendar", color: "#22C8E8", hasDate: true },
-  { type: "finance", name: "Finance", plural: "Money", icon: "Wallet", color: "#6377FF", hasDate: true },
+  { type: "finance", name: "Finance", plural: "Money", icon: "Wallet", color: "#8294FF", hasDate: true },
   { type: "contact", name: "Contact", plural: "Contacts", icon: "User", color: "#22C8E8" },
   { type: "idea", name: "Idea", plural: "Ideas", icon: "Lightbulb", color: "#B38CFF" },
   { type: "goal", name: "Goal", plural: "Goals", icon: "Target", color: "#FF718D", hasDate: true },
@@ -158,7 +158,7 @@ export type ItemStatus = "inbox" | "active" | "done" | "archived" | "snoozed";
 
 export const STATUS_META: Record<ItemStatus, { name: string; color: string }> = {
   inbox: { name: "Inbox", color: "#93A6CA" },
-  active: { name: "Active", color: "#6377FF" },
+  active: { name: "Active", color: "#8294FF" },
   done: { name: "Done", color: "#B8F36B" },
   archived: { name: "Archived", color: "#93A6CA" },
   snoozed: { name: "Snoozed", color: "#FFB86B" },
