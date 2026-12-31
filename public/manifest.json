@@ -43,6 +43,18 @@
     {
       "name": "Habits",
       "url": "/app/habits"
+    },
+    {
+      "name": "Alarms",
+      "short_name": "Alarms",
+      "description": "Manage scheduled reminders",
+      "url": "/app/alarms",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

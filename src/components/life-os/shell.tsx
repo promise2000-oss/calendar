@@ -15,6 +15,7 @@ import { ItemDetailSheet } from "./item-detail-sheet";
 import { CommandPalette } from "./command-palette";
 import { ShortcutsHelp } from "./shortcuts-help";
 import { NotificationManager } from "./notifications";
+import { AlarmManager } from "./alarm-manager";
 import { OnboardingFlow } from "./onboarding-flow";
 import { ViewSkeleton } from "./skeletons";
 import { DashboardView } from "./views/dashboard-view";
@@ -32,6 +33,7 @@ const VIEWS: Partial<Record<ViewKey, React.ComponentType>> = {
   dashboard: DashboardView,
   inbox: dynamic(() => import("./views/inbox-view").then((m) => m.InboxView), { loading }),
   tasks: dynamic(() => import("./views/tasks-view").then((m) => m.TasksView), { loading }),
+  alarms: dynamic(() => import("./views/alarms-view").then((m) => m.AlarmsView), { loading }),
   calendar: dynamic(() => import("./views/calendar-view").then((m) => m.CalendarView), { loading }),
   agenda: dynamic(() => import("./views/agenda-view").then((m) => m.AgendaView), { loading }),
   habits: dynamic(() => import("./views/habits-view").then((m) => m.HabitsView), { loading }),
@@ -132,6 +134,7 @@ export function Shell({ place }: { place: Place }) {
       <CommandPalette />
       <ShortcutsHelp />
       <NotificationManager />
+      <AlarmManager />
       <OnboardingFlow />
     </div>
   );

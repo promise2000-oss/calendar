@@ -8,6 +8,7 @@ import { notify } from "@/lib/toast";
 import { Icon } from "../icon";
 import { PageHeader, SectionCard } from "../layout";
 import { ViewSkeleton } from "../skeletons";
+import { PWAInstallCard } from "@/components/pwa-install-card";
 import { requestNotificationPermission, sendNotification } from "../notifications";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,6 +53,7 @@ export function SettingsView() {
           Account settings are switched off here.
         </p>
       )}
+      <PWAInstallCard />
       <Profile name={session.name || ""} email={session.email!} disabled={isDemo} />
       <Security enabled={!!session.twoFactor} disabled={isDemo} ask={setConfirm} />
       <NotificationsSettings />
@@ -244,7 +246,7 @@ function Security({ enabled, disabled, ask }: { enabled: boolean; disabled: bool
 function NotificationsSettings() {
   return (
     <SectionCard title="Notifications">
-      <Row title="Browser notifications" description="Receive reminders for overdue tasks and finished focus sessions while DAYMARK is open.">
+      <Row title="Browser notifications" description="Get browser alerts when reminders become due. Enable alarm sound in Alarms for an audible ring while DAYMARK is open.">
         <Button size="sm" variant="outline" onClick={async () => {
           if (await requestNotificationPermission()) {
             notify.success("Notifications are on");
