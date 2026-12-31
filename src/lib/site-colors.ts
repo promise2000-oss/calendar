@@ -1,16 +1,16 @@
 import type { CSSProperties } from "react";
 import type { DomainKey } from "./constants";
 
-// Low-chroma earth and botanical tones. Colour is a quiet cue, never a dominant surface.
+// Saturated domain colours: each life area has a distinct, recognisable signal.
 const COLORS: Record<DomainKey, [number, number, number]> = {
-  time_action: [78, 0.83, 0.045],
-  network: [155, 0.83, 0.025],
-  admin: [92, 0.83, 0.035],
-  growth: [118, 0.83, 0.035],
-  wealth: [105, 0.82, 0.035],
-  creativity: [22, 0.83, 0.045],
-  health: [42, 0.82, 0.04],
-  mind_soul: [320, 0.82, 0.03],
+  time_action: [250, 0.79, 0.18],
+  network: [188, 0.78, 0.17],
+  admin: [212, 0.78, 0.17],
+  growth: [128, 0.82, 0.18],
+  wealth: [158, 0.78, 0.16],
+  creativity: [43, 0.83, 0.17],
+  health: [10, 0.77, 0.18],
+  mind_soul: [285, 0.79, 0.18],
 };
 
 export function hue(key: DomainKey): CSSProperties {
