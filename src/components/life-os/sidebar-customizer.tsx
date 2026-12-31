@@ -164,7 +164,7 @@ export function SidebarCustomizer({
                       <Input aria-label="Item label" value={item.label} onChange={(event) => updateItem(section.id, item.id, { label: event.target.value })} className="h-8" />
                       <Input aria-label="Item destination URL" value={item.href} onChange={(event) => updateItem(section.id, item.id, { href: event.target.value, key: null })} className="h-7 text-xs text-muted-foreground" />
                     </div>
-                    <Button size="icon" variant="ghost" aria-label="Move item up" disabled={itemIndex === 0} onClick={() => moveItem(section.id, itemIndex, -1)}><Icon name="ChevronUp" /></Button>
+                    <Button size="icon" variant="ghost" aria-label="Move item up" disabled={itemIndex === 0} onClick={() => moveItem(section.id, itemIndex, -1)}><Icon name="ChevronDown" className="rotate-180" /></Button>
                     <Button size="icon" variant="ghost" aria-label="Move item down" disabled={itemIndex === section.items.length - 1} onClick={() => moveItem(section.id, itemIndex, 1)}><Icon name="ChevronDown" /></Button>
                     <Button size="icon" variant="ghost" aria-label={`Delete ${item.label}`} onClick={() => updateSection(section.id, { items: section.items.filter((entry) => entry.id !== item.id) })}><Icon name="X" className="text-destructive" /></Button>
                   </div>
