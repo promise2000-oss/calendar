@@ -27,7 +27,7 @@ export async function POST(req: Request) {
       });
 
       const apiKey = process.env.RESEND_API_KEY;
-      const from = process.env.RESEND_FROM_EMAIL;
+      const from = process.env.RESEND_FROM_EMAIL || process.env.RESEND_FROM;
       if (apiKey && from) {
         const baseUrl = process.env.NEXT_PUBLIC_APP_URL || (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : "http://localhost:3000");
         const link = new URL("/reset-password", baseUrl);
