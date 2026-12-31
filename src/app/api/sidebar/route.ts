@@ -42,7 +42,7 @@ export const PUT = withUser(async (req, { userId }) => {
       if (typeof item.id !== "string" || !item.id || item.id.length > 80 ||
           typeof item.label !== "string" || !item.label.trim() || item.label.length > 64 ||
           typeof item.href !== "string" || !item.href || item.href.length > 500 ||
-          !(item.href.startsWith("/") || /^https:\/\//i.test(item.href))) return bad("Sidebar items need a label and a valid internal or HTTPS link.");
+          !((item.href.startsWith("/") && !item.href.startsWith("//")) || /^https:\/\//i.test(item.href))) return bad("Sidebar items need a label and a valid internal or HTTPS link.");
       if (itemIds.has(item.id)) return bad("Sidebar item IDs must be unique within a section.");
       itemIds.add(item.id);
       items.push({
