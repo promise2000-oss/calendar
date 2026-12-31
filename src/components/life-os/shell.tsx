@@ -108,7 +108,7 @@ export function Shell({ place }: { place: Place }) {
   useEffect(() => {
     if (!ready) return;
     main.current?.scrollTo(0, 0);
-    document.title = `${viewName(view)} | Life OS`;
+    document.title = `${viewName(view)} | DAYMARK`;
   }, [view, ready]);
 
   const View = VIEWS[view];
@@ -121,7 +121,7 @@ export function Shell({ place }: { place: Place }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
         <main id="main" ref={main} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
-          <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+          <div className="mx-auto w-full max-w-7xl px-5 pb-24 pt-7 sm:px-7 lg:px-10 lg:pt-9">
             {!ready ? <ViewSkeleton {...place} /> : View ? <View /> : <DomainView key={view} domainKey={view} />}
           </div>
         </main>

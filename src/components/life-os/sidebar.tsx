@@ -44,7 +44,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     <>
       <div className="flex h-14 shrink-0 items-center gap-2.5 px-4">
         <Logo />
-        <span className="font-display text-lg font-semibold tracking-tight">Life OS</span>
+        <span className="font-display text-lg font-semibold tracking-tight">DAYMARK</span>
       </div>
 
       <nav aria-label="Main" className="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-2">
@@ -67,7 +67,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         ))}
         <div>
-          <p className="mb-1 px-2.5 text-xs text-muted-foreground">Life domains</p>
+          <p className="mb-1 px-2.5 text-xs text-muted-foreground">Life areas</p>
           {DOMAINS.map((d) =>
             link(d.key, (
               <>

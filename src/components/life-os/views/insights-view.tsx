@@ -17,8 +17,8 @@ const day = (d: string) => fmtDate(d, "d MMM");
 const axis = { tick: { fontSize: 12, fill: "var(--muted-foreground)" }, tickLine: false, axisLine: false };
 
 type Series = { key: string; name: string; color: string };
-const MOOD: Series[] = [{ key: "mood", name: "Mood", color: "#6c5bc5" }, { key: "energy", name: "Energy", color: "#b37601" }];
-const ACTIVITY: Series[] = [{ key: "completed", name: "Finished", color: "#2ca962" }, { key: "created", name: "Added", color: "#3c77cc" }];
+const MOOD: Series[] = [{ key: "mood", name: "Mood", color: "#8B7D8A" }, { key: "energy", name: "Energy", color: "#B77D64" }];
+const ACTIVITY: Series[] = [{ key: "completed", name: "Finished", color: "#777C65" }, { key: "created", name: "Added", color: "#A7A395" }];
 
 export function InsightsView() {
   const { data } = useInsights();

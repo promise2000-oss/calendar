@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { useTheme } from "next-themes";
 import { useQueryClient } from "@tanstack/react-query";
 import { api, useSession } from "@/lib/hooks";
 import { notify } from "@/lib/toast";
@@ -55,7 +54,7 @@ export function SettingsView() {
       )}
       <Profile name={session.name || ""} email={session.email!} disabled={isDemo} />
       <Security enabled={!!session.twoFactor} disabled={isDemo} ask={setConfirm} />
-      <Appearance />
+      <NotificationsSettings />
       <AiSettings disabled={isDemo} />
       <Data disabled={isDemo} ask={setConfirm} />
       <ConfirmDialog confirm={confirm} onClose={() => setConfirm(null)} />
@@ -242,30 +241,16 @@ function Security({ enabled, disabled, ask }: { enabled: boolean; disabled: bool
   );
 }
 
-function Appearance() {
-  const { theme = "system", setTheme } = useTheme();
+function NotificationsSettings() {
   return (
-    <SectionCard title="Appearance and alerts">
-      <Row title="Theme">
-        <Select value={theme} onValueChange={setTheme}>
-          <SelectTrigger className="w-40" aria-label="Theme"><SelectValue /></SelectTrigger>
-          <SelectContent>
-            <SelectItem value="system">Match system</SelectItem>
-            <SelectItem value="light">Light</SelectItem>
-            <SelectItem value="dark">Dark</SelectItem>
-          </SelectContent>
-        </Select>
-      </Row>
-      <Row title="Browser notifications" description="Overdue tasks and finished focus sessions, while Life OS is open.">
-        <Button
-          size="sm" variant="outline"
-          onClick={async () => {
-            if (await requestNotificationPermission()) {
-              notify.success("Notifications are on");
-              sendNotification("Life OS", "This is what a notification looks like.");
-            } else notify.error("Your browser is blocking notifications", "Allow them for this site in your browser settings.");
-          }}
-        >Turn on</Button>
+    <SectionCard title="Notifications">
+      <Row title="Browser notifications" description="Receive reminders for overdue tasks and finished focus sessions while DAYMARK is open.">
+        <Button size="sm" variant="outline" onClick={async () => {
+          if (await requestNotificationPermission()) {
+            notify.success("Notifications are on");
+            sendNotification("DAYMARK", "This is what a DAYMARK notification looks like.");
+          } else notify.error("Your browser is blocking notifications", "Allow them for this site in your browser settings.");
+        }}>Turn on</Button>
       </Row>
     </SectionCard>
   );

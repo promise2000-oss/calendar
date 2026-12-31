@@ -20,7 +20,7 @@ export function PageHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="min-w-0">
-        <h1 className="flex items-center gap-2.5 text-2xl font-semibold sm:text-3xl">
+        <h1 className="flex items-center gap-2.5 font-display text-[1.7rem] font-semibold tracking-[-0.035em] sm:text-3xl">
           {icon && color && <span className="size-3.5 shrink-0 rounded" style={{ background: color }} />}
           {title}
         </h1>
@@ -47,7 +47,7 @@ export function SectionCard({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("rounded-lg border border-border bg-card p-4 sm:p-5", className)}>
+    <section className={cn("rounded-xl border border-border/70 bg-card p-4 shadow-[0_1px_2px_rgba(41,43,39,0.025)] sm:p-5", className)}>
       {title && (
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-base font-semibold">{title}</h2>
@@ -71,7 +71,7 @@ export function EmptyState({
   action?: { label: string; onClick: () => void };
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-border px-6 py-10 text-center">
+    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-border bg-secondary/35 px-6 py-10 text-center">
       <Icon name={icon} className="mb-3 h-6 w-6 text-muted-foreground" />
       <p className="text-sm font-medium">{title}</p>
       {description && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>}
@@ -86,7 +86,7 @@ export function FilterChip({ on, color, onClick, children }: { on: boolean; colo
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={cn("inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-sm", on ? "border-primary bg-accent font-medium" : "border-border text-muted-foreground hover:bg-accent hover:text-foreground")}
+      className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-sm", on ? "border-primary bg-accent font-medium" : "border-border text-muted-foreground hover:bg-accent hover:text-foreground")}
     >
       {color && <span className="size-2.5 rounded-[3px]" style={{ background: color }} />}
       {children}

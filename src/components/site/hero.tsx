@@ -15,7 +15,7 @@ const EXAMPLES: Record<DomainKey, string[]> = {
   mind_soul: ["A good run, journal", "Meditate, 13 days in a row", "Mood today: good"],
 };
 
-const RIM = "fill-[oklch(0.2_0.03_168)] dark:fill-[oklch(0.13_0.015_168)]";
+const RIM = "fill-[#E5E0D5]";
 const N = DOMAINS.length;
 const STEP = 360 / N;
 const REST = 270; // the chosen slice stops at nine o'clock, facing the headline
@@ -184,7 +184,7 @@ export function Hero({ header, children }: { header: React.ReactNode; children: 
             </ul>
           </div>
           </div>
-          <p className="mt-3 text-center font-medium">Drag the wheel to look around</p>
+          <p className="mt-3 text-center font-medium">Explore the different parts of life</p>
           <ul className="mt-4 space-y-1 text-center text-sm sm:hidden" aria-hidden>
             {EXAMPLES[domain.key].map((t) => <li key={t}>{t}</li>)}
           </ul>

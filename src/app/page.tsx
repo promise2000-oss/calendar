@@ -14,7 +14,7 @@ import { hue } from "@/lib/site-colors";
 export const metadata = pageMetadata({ title: siteConfig.title, description: siteConfig.description, path: "/" });
 
 const FAQ = [
-  { q: "What is Life OS?", a: "Life OS is a personal operating system: one app for tasks, habits, journal, calendar, money, people and notes. Items can link to each other, so a journal entry can point at the project it is about." },
+  { q: "What is DAYMARK?", a: "DAYMARK is a personal life-management workspace for tasks, habits, calendar, projects, notes, money and the other parts of your life. Keep the things that matter connected and easy to find." },
   { q: "Is it free?", a: "Yes. It is open source under the MIT licence, with no paid plan and no ads." },
   { q: "Do I need to install anything?", a: "No. You can use the hosted version in your browser and add it to your home screen. If you would rather keep the data yourself, run it on your own server." },
   { q: "Who can see my data?", a: "Only you can see it in the app. It is not end-to-end encrypted, so whoever runs the server could read the database. For sensitive things, host your own copy." },
@@ -86,9 +86,9 @@ export default function LandingPage() {
       <JsonLd data={software} />
       <JsonLd data={faqJsonLd(FAQ)} />
       <Hero header={<SiteHeader />}>
-        <h1 className="text-[clamp(3.6rem,8.2vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.045em]">Your life, open source</h1>
+        <h1 className="text-[clamp(3.6rem,8.2vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.045em]">Give your days a direction.</h1>
         <p className="mt-7 max-w-lg text-lg font-medium leading-relaxed sm:text-xl">
-          A personal operating system for tasks, habits, journal, money and people, all linked together. Fork it, host it, and shape it around the life you actually have.
+          Bring your plans, priorities and progress into one calm workspace. Make room for what matters, and give each day a direction.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ForkButton />
@@ -99,15 +99,15 @@ export default function LandingPage() {
       <main>
         <section id="play" className="scroll-mt-4 py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <h2 className="max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Go on, use it</h2>
-            <p className="mb-9 mt-4 max-w-xl text-lg text-muted-foreground">This is a small working copy. Type a task the way you’d say it, tick things off, drag them to another day, fill in a habit.</p>
+            <h2 className="max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Start with what matters.</h2>
+            <p className="mb-9 mt-4 max-w-xl text-lg text-muted-foreground">Try the planning experience. Add a task, explore your week and see how small actions become visible progress.</p>
             <Playground />
           </div>
         </section>
 
         <section id="features" className="scroll-mt-4 pb-20 lg:pb-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <h2 className="mb-10 max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">The full thing goes a lot further</h2>
+            <h2 className="mb-10 max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">A little more clarity across every part of life.</h2>
             <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
               {MATS.map(({ slug, line, className }) => {
                 const f = featureBySlug(slug)!;
@@ -127,10 +127,10 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="yours" className="scroll-mt-0 bg-[oklch(0.23_0.035_168)] py-20 text-white lg:py-28">
+        <section id="yours" className="scroll-mt-0 bg-sidebar py-20 text-foreground lg:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <h2 className="max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Your life has other parts? Change them</h2>
-            <p className="mb-10 mt-4 max-w-xl text-lg text-white/80">Life OS is built around eight parts, and they all live in one file. Rename them and recolour them here, then take the code with you.</p>
+            <h2 className="max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Made to fit the shape of your life.</h2>
+            <p className="mb-10 mt-4 max-w-xl text-lg text-muted-foreground">Organise the areas that matter to you. Shape your workspace around your routines, responsibilities and ambitions.</p>
             <MakeItYours forkUrl={forkUrl} />
           </div>
         </section>
@@ -138,8 +138,8 @@ export default function LandingPage() {
         <section id="fork" className="scroll-mt-0 bg-sidebar py-20 lg:py-28">
           <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
             <div className="min-w-0">
-              <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Running in four commands</h2>
-              <p className="mb-8 mt-4 max-w-lg text-lg text-muted-foreground">Your server, your database, your rules. Export everything whenever you like.</p>
+              <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Your workspace, your way.</h2>
+              <p className="mb-8 mt-4 max-w-lg text-lg text-muted-foreground">Use DAYMARK in your browser, keep your information organised and take your data with you whenever you need it.</p>
               <StartTabs options={START} />
               <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-medium text-primary">
                 <a href={DEPLOY} className="underline underline-offset-4">Deploy to Vercel</a>
@@ -165,13 +165,13 @@ export default function LandingPage() {
         </section>
 
         <section className="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.7fr] lg:py-28">
-          <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Questions</h2>
+          <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-6xl">A few things worth knowing.</h2>
           <Faq items={FAQ} />
         </section>
 
         <section style={hue("health")} className="flood bright py-20 lg:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <h2 className="max-w-4xl text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-8xl">It’s your life. Go change it</h2>
+            <h2 className="max-w-4xl text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-8xl">Make room for what matters.</h2>
             <div className="mt-10 flex flex-wrap gap-3"><ForkButton /><DemoButton className="ink-outline" /></div>
           </div>
         </section>

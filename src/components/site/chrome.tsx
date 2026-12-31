@@ -1,82 +1,69 @@
 import Link from "next/link";
 import Image from "next/image";
-import { GitFork, Star } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Logo } from "@/components/life-os/life-wheel";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { FEATURES } from "@/lib/features";
-import { forkUrl, repoStats } from "@/lib/github";
 import { siteConfig } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const count = new Intl.NumberFormat("en", { notation: "compact" });
-
-/** Sits on a `.flood`, so it borrows its ink. */
-export async function SiteHeader() {
-  const stats = await repoStats();
+export function SiteHeader() {
   return (
-    <header className="relative z-10">
+    <header className="relative z-10 border-b border-border/70 bg-background/90">
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-4 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5 rounded font-display text-xl font-semibold">
-          <span className="rounded-full bg-[oklch(0.2_0.03_168)] p-1"><Logo className="size-7" /></span> Life OS
+        <Link href="/" className="flex items-center gap-2.5 rounded font-display text-xl font-semibold tracking-tight">
+          <Logo className="size-8" />
+          <span>DAYMARK</span>
         </Link>
-        <nav aria-label="Main" className="ml-auto flex items-center gap-1 text-[15px] font-medium sm:gap-2">
-          {[["/#play", "Play with it"], ["/#yours", "Make it yours"], ["/#fork", "Run it"]].map(([href, name]) => (
-            <Link key={href} href={href} className="hidden rounded-md px-3 py-2 underline-offset-4 hover:underline lg:block">{name}</Link>
-          ))}
-          <a href={siteConfig.repositoryUrl} className="flex items-center gap-1.5 rounded-md px-3 py-2 underline-offset-4 hover:underline">
-            GitHub
-            {!!stats?.stars && <span className="hidden items-center gap-1 tabular-nums min-[380px]:flex" aria-label={`${stats.stars} stars`}><Star className="size-4 fill-current" aria-hidden />{count.format(stats.stars)}</span>}
-          </a>
-          <ThemeToggle className="hover:bg-[color-mix(in_oklab,var(--ink)_10%,transparent)]" />
-          <Link href="/app" prefetch={false} className="ink-outline whitespace-nowrap rounded-lg px-3.5 py-1.5">Sign in</Link>
+        <nav aria-label="Main" className="ml-auto flex items-center gap-1 text-sm font-medium sm:gap-2">
+          <Link href="/#features" className="hidden rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:block">Features</Link>
+          <Link href="/#play" className="hidden rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:block">How it works</Link>
+          <a href={siteConfig.repositoryUrl} className="hidden rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground sm:block">Source</a>
+          <Link href="/app" prefetch={false} className="whitespace-nowrap rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#626851]">Sign in</Link>
         </nav>
       </div>
     </header>
   );
 }
 
-export async function ForkButton({ outline }: { outline?: boolean }) {
-  const stats = await repoStats();
+export function ForkButton({ outline }: { outline?: boolean }) {
   return (
-    <a href={forkUrl} className={cn("inline-flex h-12 items-center gap-2.5 rounded-lg px-5 font-semibold", outline ? "ink-outline" : "ink-button")}>
-      <GitFork className="size-5" aria-hidden /> Fork on GitHub
-      {!!stats?.forks && <span className="tabular-nums opacity-85" aria-label={`${stats.forks} forks so far`}>{count.format(stats.forks)}</span>}
-    </a>
+    <Link href="/app" className={cn(
+      "inline-flex h-12 items-center gap-2.5 rounded-lg px-5 font-semibold transition-colors",
+      outline ? "border border-border bg-card text-foreground hover:bg-accent" : "ink-button"
+    )}>
+      Start planning <ArrowRight className="size-4" aria-hidden />
+    </Link>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="mx-auto grid max-w-7xl gap-10 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1fr_2fr]">
+    <footer className="mx-auto grid max-w-7xl gap-10 border-t border-border/70 px-5 py-12 text-sm sm:px-8 md:grid-cols-[1fr_2fr]">
       <div>
-        <p className="flex items-center gap-2.5 font-display text-lg font-semibold"><Logo /> Life OS</p>
-        <p className="mt-3 max-w-xs text-muted-foreground">MIT licensed. Use it, change it, share it.</p>
+        <p className="flex items-center gap-2.5 font-display text-lg font-semibold"><Logo className="size-7" /> DAYMARK</p>
+        <p className="mt-3 max-w-xs leading-relaxed text-muted-foreground">A calmer place to plan your days, organise what matters and see your progress.</p>
       </div>
       <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-3">
-        {FEATURES.map((f) => <Link key={f.slug} href={`/features/${f.slug}`} className="hover:underline">{f.nav}</Link>)}
-        <a href={siteConfig.repositoryUrl} className="hover:underline">Source code</a>
-        <a href={`${siteConfig.repositoryUrl}/issues`} className="hover:underline">Report a problem</a>
+        {FEATURES.map((f) => <Link key={f.slug} href={`/features/${f.slug}`} className="text-muted-foreground transition-colors hover:text-foreground">{f.nav}</Link>)}
+        <a href={siteConfig.repositoryUrl} className="text-muted-foreground transition-colors hover:text-foreground">Source code</a>
+        <a href={`${siteConfig.repositoryUrl}/issues`} className="text-muted-foreground transition-colors hover:text-foreground">Report a problem</a>
       </nav>
     </footer>
   );
 }
 
-/** A real screenshot in the visitor's theme. `card` picks the closer 4:3 picture made for small frames. */
 export function Shot({ name, alt, card, priority, sizes = "(min-width: 1152px) 1088px, 100vw", className }: { name: string; alt: string; card?: boolean; priority?: boolean; sizes?: string; className?: string }) {
   return (
-    <div className={cn("overflow-hidden rounded-xl border border-black/10 bg-card shadow-[0_24px_60px_-24px_rgb(0_0_0/0.45)] dark:border-white/10", className)}>
-      {(["light", "dark"] as const).map((theme) => (
-        <Image
-          key={theme}
-          src={`/screenshots/${name}${card ? "-card" : ""}-${theme}.webp`}
-          alt={alt}
-          width={card ? 1360 : 2160}
-          height={card ? 1020 : 1350}
-          sizes={sizes}
-          loading={priority ? "eager" : "lazy"}
-          className={cn("w-full", theme === "light" ? "dark:hidden" : "hidden dark:block")}
-        />
-      ))}
+    <div className={cn("overflow-hidden rounded-xl border border-border/70 bg-card shadow-[0_16px_42px_-28px_rgba(41,43,39,0.28)]", className)}>
+      <Image
+        src={`/screenshots/${name}${card ? "-card" : ""}-light.webp`}
+        alt={alt}
+        width={card ? 1360 : 2160}
+        height={card ? 1020 : 1350}
+        sizes={sizes}
+        priority={priority}
+        className="w-full"
+      />
     </div>
   );
 }
@@ -89,7 +76,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
           <summary className="cursor-pointer list-none font-medium marker:content-none [&::-webkit-details-marker]:hidden">
             <span className="flex items-baseline justify-between gap-4">{q}<span aria-hidden className="text-xl leading-none text-muted-foreground transition-transform group-open:rotate-45">+</span></span>
           </summary>
-          <p className="mt-2 max-w-2xl text-base text-muted-foreground">{a}</p>
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-muted-foreground">{a}</p>
         </details>
       ))}
     </div>

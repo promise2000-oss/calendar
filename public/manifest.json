@@ -1,14 +1,14 @@
 {
-  "name": "Life OS",
-  "short_name": "Life OS",
-  "description": "Tasks, habits, journal, calendar, money and notes in one place.",
+  "name": "DAYMARK",
+  "short_name": "DAYMARK",
+  "description": "A calmer place to plan your days, organise what matters and see your progress.",
   "id": "/",
   "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f5faf7",
-  "theme_color": "#f5faf7",
+  "background_color": "#F3F0E8",
+  "theme_color": "#F3F0E8",
   "categories": [
     "productivity",
     "lifestyle"
