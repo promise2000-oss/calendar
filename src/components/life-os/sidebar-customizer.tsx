@@ -152,7 +152,7 @@ export function SidebarCustomizer({
             <section key={section.id} className="rounded-xl border border-border p-3 sm:p-4">
               <div className="flex items-center gap-2">
                 <Input aria-label="Section name" value={section.name} onChange={(event) => updateSection(section.id, { name: event.target.value })} className="h-9 min-w-0 font-medium" />
-                <Button size="icon" variant="ghost" aria-label="Move section up" disabled={sectionIndex === 0} onClick={() => moveSection(sectionIndex, -1)}><Icon name="ChevronUp" /></Button>
+                <Button size="icon" variant="ghost" aria-label="Move section up" disabled={sectionIndex === 0} onClick={() => moveSection(sectionIndex, -1)}><Icon name="ChevronDown" className="rotate-180" /></Button>
                 <Button size="icon" variant="ghost" aria-label="Move section down" disabled={sectionIndex === draft.length - 1} onClick={() => moveSection(sectionIndex, 1)}><Icon name="ChevronDown" /></Button>
                 <Button size="icon" variant="ghost" aria-label={`Delete ${section.name} section`} onClick={() => setDraft((current) => current.filter((entry) => entry.id !== section.id))}><Icon name="Trash2" className="text-destructive" /></Button>
               </div>
@@ -162,7 +162,7 @@ export function SidebarCustomizer({
                     <Icon name={item.icon} className="size-4 text-muted-foreground" />
                     <div className="min-w-0 space-y-1">
                       <Input aria-label="Item label" value={item.label} onChange={(event) => updateItem(section.id, item.id, { label: event.target.value })} className="h-8" />
-                      <Input aria-label="Item destination URL" value={item.href} onChange={(event) => updateItem(section.id, item.id, { href: event.target.value })} className="h-7 text-xs text-muted-foreground" />
+                      <Input aria-label="Item destination URL" value={item.href} onChange={(event) => updateItem(section.id, item.id, { href: event.target.value, key: null })} className="h-7 text-xs text-muted-foreground" />
                     </div>
                     <Button size="icon" variant="ghost" aria-label="Move item up" disabled={itemIndex === 0} onClick={() => moveItem(section.id, itemIndex, -1)}><Icon name="ChevronUp" /></Button>
                     <Button size="icon" variant="ghost" aria-label="Move item down" disabled={itemIndex === section.items.length - 1} onClick={() => moveItem(section.id, itemIndex, 1)}><Icon name="ChevronDown" /></Button>
