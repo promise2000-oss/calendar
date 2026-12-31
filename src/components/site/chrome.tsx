@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { Logo } from "@/components/life-os/life-wheel";
 import { FEATURES } from "@/lib/features";
 import { siteConfig } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -11,7 +10,6 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-[#34446E]/80 bg-[#0C1635]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[4.5rem] max-w-[1320px] items-center gap-5 px-5 sm:px-8">
         <Link href="/" aria-label="DAYMARK home" className="flex shrink-0 items-center gap-2.5 rounded font-display text-xl font-semibold tracking-[-0.035em] text-[#EEF3FF]">
-          <Logo className="size-8" />
           <span>DAYMARK</span>
         </Link>
 
@@ -52,7 +50,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_1fr] md:py-14">
         <div className="max-w-sm">
           <Link href="/" aria-label="DAYMARK home" className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.03em] text-[#EEF3FF]">
-            <Logo className="size-7" /> DAYMARK
+            DAYMARK
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-7 text-[#A9B8D8]">
             A calmer place to organise your days, keep your plans close and see the progress you are making.
@@ -84,7 +82,6 @@ export function SiteFooter() {
             <div className="flex flex-col items-start gap-2.5">
               <Link href="/app" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">Open DAYMARK</Link>
               <Link href="/login" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">Sign in</Link>
-              <Link href="/features/self-hosted" className="text-[#A9B8D8] transition-colors hover:text-[#EEF3FF]">Self-hosting</Link>
             </div>
           </div>
         </div>
