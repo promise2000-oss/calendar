@@ -1,31 +1,63 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Clock3,
+  Network,
+  NotebookPen,
+  Repeat2,
+  Wallet,
+  ListChecks,
+} from "lucide-react";
 import { DemoButton } from "@/components/site/demo-button";
-import { Hero } from "@/components/site/hero";
-import { MakeItYours } from "@/components/site/make-it-yours";
-import { Playground } from "@/components/site/playground";
-import { StartTabs } from "@/components/site/start-tabs";
-import { Faq, ForkButton, JsonLd, Shot, SiteFooter, SiteHeader } from "@/components/site/chrome";
-import { FEATURES, featureBySlug } from "@/lib/features";
-import { forkUrl } from "@/lib/github";
+import { WorkspacePreview, ProgressPreview } from "@/components/site/product-preview";
+import { Faq, JsonLd, SiteFooter, SiteHeader } from "@/components/site/chrome";
+import { FEATURES } from "@/lib/features";
 import { faqJsonLd, pageMetadata, siteConfig } from "@/lib/seo";
-import { hue } from "@/lib/site-colors";
 
-export const metadata = pageMetadata({ title: siteConfig.title, description: siteConfig.description, path: "/" });
+export const metadata = pageMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+});
 
 const FAQ = [
-  { q: "What is DAYMARK?", a: "DAYMARK is a personal life-management workspace for tasks, habits, calendar, projects, notes, money and the other parts of your life. Keep the things that matter connected and easy to find." },
-  { q: "Is it free?", a: "Yes. It is open source under the MIT licence, with no paid plan and no ads." },
-  { q: "Do I need to install anything?", a: "No. You can use the hosted version in your browser and add it to your home screen. If you would rather keep the data yourself, run it on your own server." },
-  { q: "Who can see my data?", a: "Only you can see it in the app. It is not end-to-end encrypted, so whoever runs the server could read the database. For sensitive things, host your own copy." },
-  { q: "Can I take my data with me?", a: "Yes. Export to JSON, CSV, Markdown or a calendar file from Settings. A JSON backup restores into any other copy of Life OS." },
-  { q: "Does it use AI?", a: "Only if you want it to. You can connect an AI provider to suggest where inbox items belong. Nothing is sent until you press that button." },
+  {
+    q: "What is DAYMARK?",
+    a: "DAYMARK is a personal life-management workspace that brings your tasks, calendar, habits, projects, notes, journal and finances into one connected place.",
+  },
+  {
+    q: "What can I organise in DAYMARK?",
+    a: "You can manage tasks, events, recurring habits, projects, journal entries, reviews, notes, contacts, ideas, books, bills and more.",
+  },
+  {
+    q: "Can I use DAYMARK on my phone?",
+    a: "Yes. DAYMARK runs in your browser and can be added to your phone's home screen for an app-like experience.",
+  },
+  {
+    q: "Can I export my information?",
+    a: "Yes. You can download a full JSON backup or export your information as CSV, Markdown and calendar files from Settings.",
+  },
+  {
+    q: "Does DAYMARK work offline?",
+    a: "Not yet. DAYMARK currently requires an internet connection. Offline access is not available at this time.",
+  },
+  {
+    q: "Is my information end-to-end encrypted?",
+    a: "No. DAYMARK does not currently provide end-to-end encryption. The server and database operator can access stored information. For data that must remain under your control, you can run your own hosted instance.",
+  },
 ];
 
 const software = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${siteConfig.url}/#site`, name: siteConfig.name, url: siteConfig.url },
+    {
+      "@type": "WebSite",
+      "@id": `${siteConfig.url}/#site`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
     {
       "@type": "SoftwareApplication",
       name: siteConfig.name,
@@ -36,48 +68,67 @@ const software = {
       isAccessibleForFree: true,
       license: `${siteConfig.repositoryUrl}/blob/main/LICENSE`,
       sameAs: siteConfig.repositoryUrl,
-      screenshot: `${siteConfig.url}/screenshots/today-light.webp`,
-      featureList: FEATURES.map((f) => f.nav),
+      featureList: FEATURES.map((feature) => feature.nav),
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
   ],
 };
 
-const MATS: { slug: string; line: string; className: string }[] = [
-  { slug: "task-manager", line: "Your week, with the bills and birthdays in it", className: "lg:col-span-7" },
-  { slug: "habit-tracker", line: "See what a habit does to your mood", className: "lg:col-span-5" },
-  { slug: "journal", line: "A quiet page that saves itself", className: "lg:col-span-5" },
-  { slug: "second-brain", line: "Link anything to anything", className: "lg:col-span-7" },
-  { slug: "focus-timer", line: "A timer that logs the habit for you", className: "lg:col-span-6" },
-  { slug: "finance-tracker", line: "What a normal month really costs", className: "lg:col-span-6" },
-];
-
-const START = [
+const FEATURE_CARDS = [
   {
-    name: "Docker",
-    code: `git clone ${siteConfig.repositoryUrl}.git\ncd life-os\necho "SESSION_SECRET=$(openssl rand -hex 32)" > .env\ndocker compose up -d`,
-    note: "Starts the app and its PostgreSQL database, then open localhost:3000.",
+    slug: "task-manager",
+    icon: ListChecks,
+    title: "Tasks & planning",
+    description: "Capture what needs doing, give it a place in your week and keep priorities visible.",
   },
   {
-    name: "Bun",
-    code: `git clone ${siteConfig.repositoryUrl}.git\ncd life-os && bun install\ncp .env.example .env   # set DATABASE_URL\nbun run db:push && bun run dev`,
-    note: "Best for changing the code. You need PostgreSQL running.",
+    slug: "habit-tracker",
+    icon: Repeat2,
+    title: "Habits",
+    description: "Build steady routines, keep track of your streaks and understand your consistency.",
   },
-];
+  {
+    slug: "journal",
+    icon: NotebookPen,
+    title: "Journal & reviews",
+    description: "Write things down, check in with yourself and make space to reflect.",
+  },
+  {
+    slug: "second-brain",
+    icon: Network,
+    title: "Notes & connections",
+    description: "Keep ideas, notes, projects and the people around them connected.",
+  },
+  {
+    slug: "focus-timer",
+    icon: Clock3,
+    title: "Focus",
+    description: "Give important work a dedicated stretch of time and keep sessions connected to your habits.",
+  },
+  {
+    slug: "finance-tracker",
+    icon: Wallet,
+    title: "Money",
+    description: "Keep an organised view of income, spending, subscriptions and bills.",
+  },
+] as const;
 
-const DEPLOY = `https://vercel.com/new/clone?${new URLSearchParams({
-  "repository-url": siteConfig.repositoryUrl,
-  env: "DATABASE_URL,SESSION_SECRET",
-  envDescription: "A PostgreSQL address, and a long random string that signs sign-in cookies",
-  envLink: `${siteConfig.repositoryUrl}#settings`,
-})}`;
-
-const WANTED = [
-  ["Offline mode", "Keep working on the train, sync later"],
-  ["Live calendar sync", "Google and Apple, both ways"],
-  ["File uploads", "Photos in the journal, papers in the vault"],
-  ["More currencies", "It only speaks dollars today"],
-  ["End-to-end encryption", "So even the server can’t read a journal"],
+const RHYTHM = [
+  {
+    number: "01",
+    title: "Bring it together",
+    description: "Capture tasks, thoughts and commitments before they get lost across different places.",
+  },
+  {
+    number: "02",
+    title: "Give it direction",
+    description: "Arrange what matters into days, projects and routines you can actually follow.",
+  },
+  {
+    number: "03",
+    title: "See your progress",
+    description: "Look back on your activity, notice patterns and choose what deserves attention next.",
+  },
 ];
 
 export default function LandingPage() {
@@ -85,41 +136,121 @@ export default function LandingPage() {
     <>
       <JsonLd data={software} />
       <JsonLd data={faqJsonLd(FAQ)} />
-      <Hero header={<SiteHeader />}>
-        <h1 className="text-[clamp(3.6rem,8.2vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.045em]">Give your days a direction.</h1>
-        <p className="mt-7 max-w-lg text-lg font-medium leading-relaxed sm:text-xl">
-          Bring your plans, priorities and progress into one calm workspace. Make room for what matters, and give each day a direction.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <ForkButton />
-          <DemoButton className="ink-outline" />
-        </div>
-      </Hero>
+      <SiteHeader />
 
       <main>
-        <section id="play" className="scroll-mt-4 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <h2 className="max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Start with what matters.</h2>
-            <p className="mb-9 mt-4 max-w-xl text-lg text-muted-foreground">Try the planning experience. Add a task, explore your week and see how small actions become visible progress.</p>
-            <Playground />
+        <section className="relative isolate overflow-hidden border-b border-[#E5E0D5] bg-[#F3F0E8]">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-48 -top-64 -z-10 size-[38rem] rounded-full border border-[#E5E0D5]/80" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 -z-10 size-[28rem] rounded-full border border-[#E5E0D5]/70" />
+
+          <div className="mx-auto grid max-w-[1320px] items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:pb-28 lg:pt-24">
+            <div className="relative z-10 max-w-[590px]">
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.19em] text-[#777C65]">
+                <span className="size-2 rounded-full bg-[#777C65]" />
+                A personal space for everyday life
+              </p>
+
+              <h1 className="mt-7 font-display text-[clamp(3.55rem,6.2vw,6.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-[#292B27]">
+                Your life,
+                <br />
+                <span className="font-normal italic text-[#777C65]">in clearer view.</span>
+              </h1>
+
+              <p className="mt-7 max-w-[490px] text-base leading-[1.85] text-[#68695F] sm:text-lg">
+                A thoughtful place for your plans, priorities and progress. Bring the moving parts of life together, then give your attention to what matters today.
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/app"
+                  className="group inline-flex h-12 items-center gap-3 rounded-lg bg-[#626851] px-5 text-sm font-semibold text-[#FBFAF6] shadow-[0_5px_16px_-9px_rgba(41,43,39,0.45)] transition-colors hover:bg-[#515943] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#626851]"
+                >
+                  Open DAYMARK
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                </Link>
+                <DemoButton className="h-12 rounded-lg border border-[#D8D2C6] bg-[#FBFAF6] px-5 text-sm font-semibold text-[#393B34] transition-colors hover:bg-[#EAE6DC]" />
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#77776E]">
+                <span>Tasks</span>
+                <span aria-hidden="true" className="size-1 rounded-full bg-[#B8B3A8]" />
+                <span>Habits</span>
+                <span aria-hidden="true" className="size-1 rounded-full bg-[#B8B3A8]" />
+                <span>Projects</span>
+                <span aria-hidden="true" className="size-1 rounded-full bg-[#B8B3A8]" />
+                <span>Notes</span>
+                <span aria-hidden="true" className="size-1 rounded-full bg-[#B8B3A8]" />
+                <span>Progress</span>
+              </div>
+            </div>
+
+            <div className="relative min-w-0 lg:pl-2">
+              <WorkspacePreview />
+              <p className="mt-4 text-center text-[11px] tracking-wide text-[#89877D]">
+                A glimpse of your DAYMARK workspace
+              </p>
+            </div>
           </div>
         </section>
 
-        <section id="features" className="scroll-mt-4 pb-20 lg:pb-28">
-          <div className="mx-auto max-w-7xl px-4 sm:px-8">
-            <h2 className="mb-10 max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">A little more clarity across every part of life.</h2>
-            <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
-              {MATS.map(({ slug, line, className }) => {
-                const f = featureBySlug(slug)!;
+        <section id="experience" className="scroll-mt-24 bg-[#FBFAF6] py-20 sm:py-24">
+          <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#777C65]">A simple rhythm</p>
+              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#292B27] sm:text-5xl">
+                Less keeping track.
+                <br />
+                More moving forward.
+              </h2>
+              <p className="mt-5 max-w-xl text-base leading-8 text-[#77776E]">
+                DAYMARK gives the details of everyday life a place to live, so you can spend less energy organising them in your head.
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-8 border-t border-[#E5E0D5] pt-8 md:grid-cols-3 md:gap-10">
+              {RHYTHM.map((item) => (
+                <article key={item.number} className="max-w-sm">
+                  <p className="font-mono text-xs tracking-[0.12em] text-[#969286]">{item.number}</p>
+                  <h3 className="mt-5 font-display text-xl font-semibold tracking-[-0.025em] text-[#292B27]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#77776E]">{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="features" className="scroll-mt-24 bg-[#EEEAE1] py-20 sm:py-24">
+          <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#777C65]">One connected workspace</p>
+                <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#292B27] sm:text-5xl">
+                  The parts of life,
+                  <br className="hidden sm:block" /> in their right place.
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-7 text-[#77776E]">
+                From the things you need to do to the things you want to remember, keep your everyday life organised without adding more noise.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[#DED9CE] bg-[#DED9CE] sm:grid-cols-2 lg:grid-cols-3">
+              {FEATURE_CARDS.map((feature) => {
+                const Icon = feature.icon;
                 return (
-                  <Link key={slug} href={`/features/${slug}`} style={hue(f.tone)} className={`flood bright group flex flex-col overflow-hidden rounded-2xl ${className}`}>
-                    <div className="p-6 sm:p-8">
-                      <h3 className="font-display text-3xl font-bold leading-[1.05] tracking-[-0.02em] sm:text-4xl">{line}</h3>
-                      <p className="mt-3 inline-flex items-center gap-1.5 font-medium underline decoration-2 underline-offset-4">{f.nav} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden /></p>
+                  <Link
+                    key={feature.slug}
+                    href={`/features/${feature.slug}`}
+                    className="group flex min-h-[218px] flex-col bg-[#FBFAF6] p-6 transition-colors hover:bg-[#F7F5EF] sm:p-7"
+                  >
+                    <div className="flex items-start justify-between">
+                      <span className="grid size-10 place-items-center rounded-xl bg-[#ECEBE2] text-[#626851]">
+                        <Icon className="size-[19px]" strokeWidth={1.7} aria-hidden />
+                      </span>
+                      <ArrowUpRight className="size-4 text-[#A29F94] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#626851]" aria-hidden />
                     </div>
-                    <div className="mt-auto h-64 pl-6 sm:h-80 sm:pl-8">
-                      <Shot name={f.shot} alt={f.alt} card sizes="(min-width: 1024px) 700px, 100vw" className="h-full rounded-b-none rounded-tr-none border-b-0 border-r-0 transition-transform duration-300 group-hover:-translate-y-1.5" />
-                    </div>
+                    <h3 className="mt-8 font-display text-lg font-semibold tracking-[-0.025em] text-[#292B27]">{feature.title}</h3>
+                    <p className="mt-2 max-w-[300px] text-sm leading-6 text-[#77776E]">{feature.description}</p>
                   </Link>
                 );
               })}
@@ -127,55 +258,55 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="yours" className="scroll-mt-0 bg-sidebar py-20 text-foreground lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <h2 className="max-w-3xl text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Made to fit the shape of your life.</h2>
-            <p className="mb-10 mt-4 max-w-xl text-lg text-muted-foreground">Organise the areas that matter to you. Shape your workspace around your routines, responsibilities and ambitions.</p>
-            <MakeItYours forkUrl={forkUrl} />
+        <section className="bg-[#F3F0E8] py-20 sm:py-24">
+          <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
+            <div className="max-w-lg">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#777C65]">Look back with perspective</p>
+              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#292B27] sm:text-5xl">
+                Progress is more than a completed list.
+              </h2>
+              <p className="mt-5 text-base leading-8 text-[#77776E]">
+                See the shape of your weeks. Review what you have been working on, notice the habits you are building and make better decisions about what comes next.
+              </p>
+              <Link href="/app/insights" className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#626851] transition-colors hover:text-[#515943]">
+                Explore your insights
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              </Link>
+            </div>
+            <ProgressPreview />
           </div>
         </section>
 
-        <section id="fork" className="scroll-mt-0 bg-sidebar py-20 lg:py-28">
-          <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-            <div className="min-w-0">
-              <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-6xl">Your workspace, your way.</h2>
-              <p className="mb-8 mt-4 max-w-lg text-lg text-muted-foreground">Use DAYMARK in your browser, keep your information organised and take your data with you whenever you need it.</p>
-              <StartTabs options={START} />
-              <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-medium text-primary">
-                <a href={DEPLOY} className="underline underline-offset-4">Deploy to Vercel</a>
-                <Link href="/features/self-hosted" className="underline underline-offset-4">About self-hosting</Link>
+        <section id="faq" className="scroll-mt-24 bg-[#FBFAF6] py-20 sm:py-24">
+          <div className="mx-auto grid max-w-[1180px] gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+            <div className="max-w-sm">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#777C65]">A few useful details</p>
+              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#292B27] sm:text-4xl">Good to know.</h2>
+              <p className="mt-4 text-sm leading-7 text-[#77776E]">
+                A little clarity about how DAYMARK works and what to expect.
               </p>
             </div>
-            <div>
-              <h2 className="text-3xl font-bold tracking-[-0.03em] sm:text-4xl">Looking for something to build?</h2>
-              <p className="mt-4 max-w-lg text-lg text-muted-foreground">These are missing, and people would use them.</p>
-              <ul className="mt-6 border-t border-border">
-                {WANTED.map(([name, why]) => (
-                  <li key={name} className="border-b border-border">
-                    <a href={`${siteConfig.repositoryUrl}/issues/new?${new URLSearchParams({ title: `I'd like to build: ${name}` })}`} className="group flex items-center justify-between gap-4 py-4">
-                      <span><span className="block font-display text-xl font-semibold group-hover:underline">{name}</span><span className="text-muted-foreground">{why}</span></span>
-                      <span className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-primary">I’ll build it <ArrowRight className="size-4" aria-hidden /></span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-muted-foreground">Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4, Prisma and PostgreSQL.</p>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.7fr] lg:py-28">
-          <h2 className="text-4xl font-bold tracking-[-0.03em] sm:text-6xl">A few things worth knowing.</h2>
-          <Faq items={FAQ} />
-        </section>
-
-        <section style={hue("health")} className="flood bright py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <h2 className="max-w-4xl text-5xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-7xl lg:text-8xl">Make room for what matters.</h2>
-            <div className="mt-10 flex flex-wrap gap-3"><ForkButton /><DemoButton className="ink-outline" /></div>
+        <section className="bg-[#F3F0E8] px-5 pb-20 sm:px-8 sm:pb-24">
+          <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-8 rounded-[24px] border border-[#DDDCCF] bg-[#E9E9DD] px-7 py-10 sm:px-10 sm:py-12 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#777C65]">Start with today</p>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#292B27] sm:text-4xl">
+                Give the important things a place.
+              </h2>
+              <p className="mt-3 max-w-lg text-sm leading-7 text-[#6F7065]">Bring your day into focus and build from there.</p>
+            </div>
+            <Link href="/app" className="group inline-flex h-12 shrink-0 items-center gap-3 rounded-lg bg-[#626851] px-5 text-sm font-semibold text-[#FBFAF6] transition-colors hover:bg-[#515943]">
+              Open DAYMARK
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+            </Link>
           </div>
         </section>
       </main>
+
       <SiteFooter />
     </>
   );
