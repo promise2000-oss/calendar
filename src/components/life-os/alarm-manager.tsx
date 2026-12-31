@@ -16,7 +16,7 @@ async function notifySystem(alarm: Alarm) {
     const registration = await navigator.serviceWorker.ready;
     await registration.showNotification("DAYMARK reminder", {
       body: alarm.title, icon: "/icon-192.png", badge: "/icon-192.png",
-      tag: "daymark-alarm-" + alarm.id, renotify: true, requireInteraction: true,
+      tag: "daymark-alarm-" + alarm.id, requireInteraction: true,
       data: { url: "/app/alarms" },
     });
   } catch { /* In-app alert remains available. */ }
