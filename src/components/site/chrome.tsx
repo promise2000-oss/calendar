@@ -20,7 +20,7 @@ export function SiteHeader() {
           <Link href="/#features" className="hidden rounded-md px-3 py-2 text-[#A9B8D8] transition-colors hover:bg-[#23335D] hover:text-[#EEF3FF] md:block">What you can do</Link>
           <Link href="/#faq" className="hidden rounded-md px-3 py-2 text-[#A9B8D8] transition-colors hover:bg-[#23335D] hover:text-[#EEF3FF] lg:block">FAQ</Link>
           <Link href="/login" className="hidden rounded-md px-3 py-2 text-[#A9B8D8] transition-colors hover:text-[#EEF3FF] sm:block">Sign in</Link>
-          <Link href="/app" className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#6377FF] px-4 text-xs font-semibold text-[#17264A] transition-colors hover:bg-[#4D5FE8] sm:px-4 sm:text-sm">
+          <Link href="/app" className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#8294FF] px-4 text-xs font-semibold text-[#0C1635] transition-colors hover:bg-[#7789F7] sm:px-4 sm:text-sm">
             Get started <ArrowUpRight className="size-3.5" aria-hidden />
           </Link>
         </nav>
@@ -37,7 +37,7 @@ export function ForkButton({ outline }: { outline?: boolean }) {
         "group inline-flex h-12 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors",
         outline
           ? "border border-[#40527B] bg-[#17264A] text-[#E6EDFF] hover:bg-[#23335D]"
-          : "bg-[#6377FF] text-[#17264A] hover:bg-[#4D5FE8]"
+          : "bg-[#8294FF] text-[#0C1635] hover:bg-[#7789F7]"
       )}
     >
       Open DAYMARK <ArrowUpRight className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
