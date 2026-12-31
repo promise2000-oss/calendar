@@ -1,28 +1,42 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLifeOS } from "@/store/life-os";
 import { api, useSession, useStats } from "@/lib/hooks";
-import { NAV, toPath, type ViewKey } from "@/lib/routes";
-import { DOMAINS } from "@/lib/constants";
+import { toPath, type ViewKey } from "@/lib/routes";
 import { notify } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { Icon } from "./icon";
 import { Logo } from "./life-wheel";
+import { SidebarCustomizer, DEFAULT_SIDEBAR, type SidebarSection } from "./sidebar-customizer";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-
-const GROUPS = [...new Set(NAV.map((n) => n.group))];
+import { Button } from "@/components/ui/button";
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const view = useLifeOS((s) => s.view);
   const setView = useLifeOS((s) => s.setView);
   const { data: stats } = useStats();
   const { data: session } = useSession();
+  const [sections, setSections] = useState<SidebarSection[]>(DEFAULT_SIDEBAR);
+  const [customizerOpen, setCustomizerOpen] = useState(false);
 
-  // Real links, so they can be opened in a new tab or copied.
-  const link = (key: ViewKey, children: React.ReactNode) => (
+  useEffect(() => {
+    let active = true;
+    api("/api/sidebar")
+      .then((data) => {
+        if (active && Array.isArray(data.sections)) setSections(data.sections);
+      })
+      .catch(() => {
+        if (active) notify.error("Could not load your sidebar preferences.");
+      });
+    return () => { active = false; };
+  }, []);
+
+  // Built-in links retain client-side navigation; custom links can target any
+  // DAYMARK route or an external HTTPS destination.
+  const link = (key: ViewKey, children: React.ReactNode, id?: string) => (
     <a
-      key={key}
+      key={id ?? key}
       href={toPath({ view: key, selectedProjectId: null, journalEditId: null, itemDetailId: null })}
       aria-current={view === key ? "page" : undefined}
       onClick={(e) => {
@@ -48,35 +62,33 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
       </div>
 
       <nav aria-label="Main" className="min-h-0 flex-1 space-y-5 overflow-y-auto px-2 py-2">
-        {GROUPS.map((group) => (
-          <div key={group}>
-            <p className="mb-1 px-2.5 text-xs text-muted-foreground">{group}</p>
-            {NAV.filter((n) => n.group === group).map((n) =>
-              link(n.key, (
-                <>
-                  <Icon name={n.icon} className={cn("shrink-0", view === n.key && "text-primary")} />
-                  <span className="flex-1">{n.name}</span>
-                  {n.key === "inbox" && stats?.inboxCount > 0 && (
-                    <span className="rounded bg-now-fill px-1.5 text-xs font-medium tabular-nums text-black" aria-label={`${stats.inboxCount} to sort`}>
-                      {stats.inboxCount}
-                    </span>
-                  )}
-                </>
-              )),
-            )}
+        {sections.map((section) => (
+          <div key={section.id}>
+            <div className="mb-1 flex items-center justify-between px-2.5">
+              <p className="text-xs text-muted-foreground">{section.name}</p>
+              <button type="button" onClick={() => setCustomizerOpen(true)} aria-label={`More options for ${section.name}`} title={`Customise ${section.name}`} className="rounded p-1 text-muted-foreground opacity-70 transition hover:bg-accent hover:text-foreground focus-visible:opacity-100">
+                <Icon name="SlidersHorizontal" className="size-4" />
+              </button>
+            </div>
+            {section.items.map((item) => {
+              const icon = <Icon name={item.icon || "Circle"} className="shrink-0" style={item.color ? { color: item.color } : undefined} />;
+              const children = <>{icon}<span className="flex-1 truncate">{item.label}</span>{item.key === "inbox" && stats?.inboxCount > 0 && <span className="rounded bg-now-fill px-1.5 text-xs font-medium tabular-nums text-black" aria-label={`${stats.inboxCount} to sort`}>{stats.inboxCount}</span>}</>;
+              if (item.key) return link(item.key as ViewKey, children, item.id);
+              const external = /^https:\/\//i.test(item.href);
+              return (
+                <a key={item.id} href={item.href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}
+                  onClick={() => onNavigate?.()}
+                  className="flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1 text-sm text-muted-foreground hover:bg-accent/60 hover:text-foreground">
+                  {children}
+                </a>
+              );
+            })}
+            {section.items.length === 0 && <p className="px-2.5 py-1 text-xs text-muted-foreground/70">No links yet</p>}
           </div>
         ))}
-        <div>
-          <p className="mb-1 px-2.5 text-xs text-muted-foreground">Life areas</p>
-          {DOMAINS.map((d) =>
-            link(d.key, (
-              <>
-                <span className="mx-[3px] size-2.5 shrink-0 rounded-[3px]" style={{ background: d.color }} />
-                <span className="flex-1">{d.name}</span>
-              </>
-            )),
-          )}
-        </div>
+        <button type="button" onClick={() => setCustomizerOpen(true)} className="flex min-h-9 w-full items-center gap-2.5 rounded-md px-2.5 py-1 text-sm text-muted-foreground hover:bg-accent/60 hover:text-foreground">
+          <Icon name="SlidersHorizontal" className="size-4" /> Customise sidebar
+        </button>
       </nav>
 
       <div className="shrink-0 border-t border-border p-2">
@@ -96,6 +108,12 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           <Icon name="LogOut" className="shrink-0" /> {session?.isDemo ? "Leave the demo" : "Sign out"}
         </button>
       </div>
+      <SidebarCustomizer
+        open={customizerOpen}
+        onOpenChange={setCustomizerOpen}
+        sections={sections}
+        onSaved={setSections}
+      />
     </>
   );
 }
@@ -117,7 +135,6 @@ export function Sidebar() {
         <SidebarContent />
       </aside>
 
-      {/* Phones get the four places people go most, within reach of a thumb. */}
       <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-sidebar pb-[env(safe-area-inset-bottom)] md:hidden">
         {TABS.slice(0, 2).map((t) => (
           <button key={t.key} onClick={() => setView(t.key)} aria-current={view === t.key ? "page" : undefined} className={cn(tab, view === t.key ? "text-primary" : "text-muted-foreground")}>
@@ -141,7 +158,7 @@ export function Sidebar() {
         <SheetContent side="left" className="w-72 gap-0 bg-sidebar p-0">
           <SheetHeader className="sr-only">
             <SheetTitle>Navigation</SheetTitle>
-            <SheetDescription>Move between Life OS views and life domains.</SheetDescription>
+            <SheetDescription>Move between your custom sidebar sections and destinations.</SheetDescription>
           </SheetHeader>
           <SidebarContent onNavigate={() => setOpen(false)} />
         </SheetContent>

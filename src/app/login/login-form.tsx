@@ -101,6 +101,7 @@ export function LoginForm({ qr, next, register }: { qr: string; next: string; re
                 <div className="flex justify-between">
                   <Label htmlFor="password">Password</Label>
                   <button type="button" onClick={() => setShow(!show)} className="text-sm text-muted-foreground hover:text-foreground">{show ? "Hide" : "Show"}</button>
+                  {mode === "login" && <Link href="/forgot-password" className="text-sm text-primary underline underline-offset-4">Forgot password?</Link>}
                 </div>
                 <Input {...field("password")} type={show ? "text" : "password"} required minLength={mode === "register" ? 8 : undefined} autoComplete={mode === "login" ? "current-password" : "new-password"} />
                 {mode === "register" && <p className="text-sm text-muted-foreground">At least 8 characters.</p>}
