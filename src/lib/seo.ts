@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const siteConfig = {
   name: "DAYMARK",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://daymark-indol-six.vercel.app").replace(/\\/+$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://daymark-indol-six.vercel.app").replace(/\/+$/, ""),
   repositoryUrl: "https://github.com/promise2000-oss/calendar",
   author: "Promise",
   title: "DAYMARK — Give your days a direction",
