@@ -46,8 +46,8 @@
   --card-foreground: #EEF3FF;
   --popover: #1B2A52;
   --popover-foreground: #EEF3FF;
-  --primary: #5368F5;
-  --primary-foreground: #F4F6FF;
+  --primary: #8294FF;
+  --primary-foreground: #0C1635;
   --secondary: #23335D;
   --secondary-foreground: #E1E9FF;
   --muted: #1C2B53;
@@ -426,6 +426,7 @@
 [class*="bg-[#EAE6DC]"], [class*="bg-[#ECEBE2]"], [class*="bg-[#EAE8DE]"], [class*="bg-[#EEECE3]"] { background-color: var(--secondary) !important; }
 [class*="bg-[#F1F0E8]"], [class*="bg-[#F3F1EA]"] { background-color: var(--muted) !important; }
 [class*="bg-[#777C65]"], [class*="bg-[#626851]"] { background-color: var(--primary) !important; }
+[class*="bg-[#777C65]"][class~="text-white"], [class*="bg-[#626851]"][class~="text-white"] { color: var(--primary-foreground) !important; }
 [class*="bg-[#515943]"]:hover { background-color: color-mix(in oklab, var(--primary) 84%, #17264A) !important; }
 [class*="bg-white/70"], [class*="bg-white/60"], [class*="bg-white/50"] { background-color: color-mix(in oklab, var(--card) 88%, transparent) !important; }
 [class*="text-[#292B27]"], [class*="text-[#393B34]"], [class*="text-[#3B3D35]"] { color: var(--foreground) !important; }
