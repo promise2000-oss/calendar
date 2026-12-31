@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, statusBarStyle: "default", title: siteConfig.name },
 };
 
-export const viewport: Viewport = { themeColor: "#F3F0E8" };
+export const viewport: Viewport = { themeColor: "#0C1635" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
