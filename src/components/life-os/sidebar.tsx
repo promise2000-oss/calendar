@@ -67,7 +67,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <div className="mb-1 flex items-center justify-between px-2.5">
               <p className="text-xs text-muted-foreground">{section.name}</p>
               <button type="button" onClick={() => setCustomizerOpen(true)} aria-label={`More options for ${section.name}`} title={`Customise ${section.name}`} className="rounded p-1 text-muted-foreground opacity-70 transition hover:bg-accent hover:text-foreground focus-visible:opacity-100">
-                <Icon name="MoreHorizontal" className="size-4" />
+                <Icon name="SlidersHorizontal" className="size-4" />
               </button>
             </div>
             {section.items.map((item) => {
@@ -86,6 +86,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             {section.items.length === 0 && <p className="px-2.5 py-1 text-xs text-muted-foreground/70">No links yet</p>}
           </div>
         ))}
+        <button type="button" onClick={() => setCustomizerOpen(true)} className="flex min-h-9 w-full items-center gap-2.5 rounded-md px-2.5 py-1 text-sm text-muted-foreground hover:bg-accent/60 hover:text-foreground">
+          <Icon name="SlidersHorizontal" className="size-4" /> Customise sidebar
+        </button>
       </nav>
 
       <div className="shrink-0 border-t border-border p-2">
