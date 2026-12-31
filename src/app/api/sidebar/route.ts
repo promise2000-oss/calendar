@@ -25,7 +25,18 @@ export const PUT = withUser(async (req, { userId }) => {
   if (!Array.isArray(body.sections) || body.sections.length > 24) return bad("Invalid sidebar sections.");
 
   const ids = new Set<string>();
-  const sections = [];
+  const sections: Array<{
+    id: string;
+    name: string;
+    items: Array<{
+      id: string;
+      label: string;
+      href: string;
+      icon: string;
+      key: string | null;
+      color: string | null;
+    }>;
+  }> = [];
   for (const raw of body.sections) {
     if (!raw || typeof raw !== "object") return bad("Invalid sidebar section.");
     const section = raw as Record<string, unknown>;
@@ -35,7 +46,14 @@ export const PUT = withUser(async (req, { userId }) => {
     if (ids.has(section.id)) return bad("Sidebar section IDs must be unique.");
     ids.add(section.id);
     const itemIds = new Set<string>();
-    const items = [];
+    const items: Array<{
+      id: string;
+      label: string;
+      href: string;
+      icon: string;
+      key: string | null;
+      color: string | null;
+    }> = [];
     for (const rawItem of section.items) {
       if (!rawItem || typeof rawItem !== "object") return bad("Invalid sidebar item.");
       const item = rawItem as Record<string, unknown>;
