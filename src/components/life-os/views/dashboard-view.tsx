@@ -29,7 +29,7 @@ export function DashboardView() {
   const now = new Date();
   const hour = now.getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
-  const firstName = session?.name?.trim().split(/\\s+/)[0];
+  const firstName = session?.name?.trim().split(/\s+/)[0];
   const tasks = (taskData?.items ?? [])
     .filter((t) => t.dueDate)
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || b.priority - a.priority);
