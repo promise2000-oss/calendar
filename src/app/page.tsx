@@ -132,21 +132,21 @@ export default function LandingPage() {
       <SiteHeader />
 
       <main>
-        <section className="relative isolate overflow-hidden border-b border-[#34446E] bg-[#0C1635]">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-48 -top-64 -z-10 size-[38rem] rounded-full border border-[#34446E]/80" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 -z-10 size-[28rem] rounded-full border border-[#34446E]/70" />
+        <section className="relative isolate overflow-hidden border-b border-[#283852] bg-[#0A1020]">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-48 -top-64 -z-10 size-[38rem] rounded-full border border-[#283852]/80" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-40 -z-10 size-[28rem] rounded-full border border-[#283852]/70" />
 
           <div className="mx-auto grid max-w-[1320px] items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-20 lg:grid-cols-[0.88fr_1.12fr] lg:gap-10 lg:pb-28 lg:pt-24">
             <div className="relative z-10 max-w-[590px]">
-              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.19em] text-[#8294FF]">
-                <span className="size-2 rounded-full bg-[#8294FF]" />
+              <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.19em] text-[#9AABFF]">
+                <span className="size-2 rounded-full bg-[#9AABFF]" />
                 A personal space for everyday life
               </p>
 
-              <h1 className="mt-7 font-display text-[clamp(3.55rem,6.2vw,6.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-[#EEF3FF]">
+              <h1 className="mt-7 font-display text-[clamp(3.55rem,6.2vw,6.35rem)] font-semibold leading-[0.96] tracking-[-0.065em] text-[#F3F6FF]">
                 Your life,
                 <br />
-                <span className="font-normal italic text-[#8294FF]">in clearer view.</span>
+                <span className="font-normal italic text-[#9AABFF]">in clearer view.</span>
               </h1>
 
               <p className="mt-7 max-w-[490px] text-base leading-[1.85] text-[#B0BEDC] sm:text-lg">
@@ -156,15 +156,15 @@ export default function LandingPage() {
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link
                   href="/app"
-                  className="group inline-flex h-12 items-center gap-3 rounded-lg bg-[#8294FF] px-5 text-sm font-semibold text-[#0C1635] shadow-[0_5px_16px_-9px_rgba(3,9,28,0.45)] transition-colors hover:bg-[#7789F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#8294FF]"
+                  className="group inline-flex h-12 items-center gap-3 rounded-lg bg-[#9AABFF] px-5 text-sm font-semibold text-[#0A1020] shadow-[0_5px_16px_-9px_rgba(3,9,28,0.45)] transition-colors hover:bg-[#7789F7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#9AABFF]"
                 >
                   Open DAYMARK
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </Link>
-                <DemoButton className="h-12 rounded-lg border border-[#40527B] bg-[#17264A] px-5 text-sm font-semibold text-[#E6EDFF] transition-colors hover:bg-[#23335D]" />
+                <DemoButton className="h-12 rounded-lg border border-[#344766] bg-[#121C31] px-5 text-sm font-semibold text-[#E6EDFF] transition-colors hover:bg-[#1A2943]" />
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#A9B8D8]">
+              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#9AA9C4]">
                 <span>Tasks</span>
                 <span aria-hidden="true" className="size-1 rounded-full bg-[#8999BB]" />
                 <span>Habits</span>
@@ -186,26 +186,26 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="experience" className="scroll-mt-24 bg-[#17264A] py-20 sm:py-24">
+        <section id="experience" className="scroll-mt-24 bg-[#121C31] py-20 sm:py-24">
           <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
             <div className="max-w-2xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#8294FF]">A simple rhythm</p>
-              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#EEF3FF] sm:text-5xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#9AABFF]">A simple rhythm</p>
+              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#F3F6FF] sm:text-5xl">
                 Less keeping track.
                 <br />
                 More moving forward.
               </h2>
-              <p className="mt-5 max-w-xl text-base leading-8 text-[#A9B8D8]">
+              <p className="mt-5 max-w-xl text-base leading-8 text-[#9AA9C4]">
                 DAYMARK gives the details of everyday life a place to live, so you can spend less energy organising them in your head.
               </p>
             </div>
 
-            <div className="mt-14 grid gap-8 border-t border-[#34446E] pt-8 md:grid-cols-3 md:gap-10">
+            <div className="mt-14 grid gap-8 border-t border-[#283852] pt-8 md:grid-cols-3 md:gap-10">
               {RHYTHM.map((item) => (
                 <article key={item.number} className="max-w-sm">
                   <p className="font-mono text-xs tracking-[0.12em] text-[#8C9DBE]">{item.number}</p>
-                  <h3 className="mt-5 font-display text-xl font-semibold tracking-[-0.025em] text-[#EEF3FF]">{item.title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-[#A9B8D8]">{item.description}</p>
+                  <h3 className="mt-5 font-display text-xl font-semibold tracking-[-0.025em] text-[#F3F6FF]">{item.title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-[#9AA9C4]">{item.description}</p>
                 </article>
               ))}
             </div>
@@ -216,34 +216,34 @@ export default function LandingPage() {
           <div className="mx-auto max-w-[1180px] px-5 sm:px-8">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div className="max-w-2xl">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#8294FF]">One connected workspace</p>
-                <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#EEF3FF] sm:text-5xl">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#9AABFF]">One connected workspace</p>
+                <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#F3F6FF] sm:text-5xl">
                   The parts of life,
                   <br className="hidden sm:block" /> in their right place.
                 </h2>
               </div>
-              <p className="max-w-sm text-sm leading-7 text-[#A9B8D8]">
+              <p className="max-w-sm text-sm leading-7 text-[#9AA9C4]">
                 From the things you need to do to the things you want to remember, keep your everyday life organised without adding more noise.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[#34446E] bg-[#34446E] sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[#283852] bg-[#283852] sm:grid-cols-2 lg:grid-cols-3">
               {FEATURE_CARDS.map((feature) => {
                 const Icon = feature.icon;
                 return (
                   <Link
                     key={feature.slug}
                     href={`/features/${feature.slug}`}
-                    className="group flex min-h-[218px] flex-col bg-[#17264A] p-6 transition-colors hover:bg-[#132144] sm:p-7"
+                    className="group flex min-h-[218px] flex-col bg-[#121C31] p-6 transition-colors hover:bg-[#132144] sm:p-7"
                   >
                     <div className="flex items-start justify-between">
-                      <span className="grid size-10 place-items-center rounded-xl bg-[#24345F] text-[#8294FF]">
+                      <span className="grid size-10 place-items-center rounded-xl bg-[#24345F] text-[#9AABFF]">
                         <Icon className="size-[19px]" strokeWidth={1.7} aria-hidden />
                       </span>
-                      <ArrowUpRight className="size-4 text-[#8C9DBE] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#8294FF]" aria-hidden />
+                      <ArrowUpRight className="size-4 text-[#8C9DBE] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#9AABFF]" aria-hidden />
                     </div>
-                    <h3 className="mt-8 font-display text-lg font-semibold tracking-[-0.025em] text-[#EEF3FF]">{feature.title}</h3>
-                    <p className="mt-2 max-w-[300px] text-sm leading-6 text-[#A9B8D8]">{feature.description}</p>
+                    <h3 className="mt-8 font-display text-lg font-semibold tracking-[-0.025em] text-[#F3F6FF]">{feature.title}</h3>
+                    <p className="mt-2 max-w-[300px] text-sm leading-6 text-[#9AA9C4]">{feature.description}</p>
                   </Link>
                 );
               })}
@@ -251,17 +251,17 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="bg-[#0C1635] py-20 sm:py-24">
+        <section className="bg-[#0A1020] py-20 sm:py-24">
           <div className="mx-auto grid max-w-[1180px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
             <div className="max-w-lg">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#8294FF]">Look back with perspective</p>
-              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#EEF3FF] sm:text-5xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#9AABFF]">Look back with perspective</p>
+              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#F3F6FF] sm:text-5xl">
                 Progress is more than a completed list.
               </h2>
-              <p className="mt-5 text-base leading-8 text-[#A9B8D8]">
+              <p className="mt-5 text-base leading-8 text-[#9AA9C4]">
                 See the shape of your weeks. Review what you have been working on, notice the habits you are building and make better decisions about what comes next.
               </p>
-              <Link href="/app/insights" className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#8294FF] transition-colors hover:text-[#7789F7]">
+              <Link href="/app/insights" className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#9AABFF] transition-colors hover:text-[#7789F7]">
                 Explore your insights
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
@@ -270,12 +270,12 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="faq" className="scroll-mt-24 bg-[#17264A] py-20 sm:py-24">
+        <section id="faq" className="scroll-mt-24 bg-[#121C31] py-20 sm:py-24">
           <div className="mx-auto grid max-w-[1180px] gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
             <div className="max-w-sm">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#8294FF]">A few useful details</p>
-              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#EEF3FF] sm:text-4xl">Good to know.</h2>
-              <p className="mt-4 text-sm leading-7 text-[#A9B8D8]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#9AABFF]">A few useful details</p>
+              <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#F3F6FF] sm:text-4xl">Good to know.</h2>
+              <p className="mt-4 text-sm leading-7 text-[#9AA9C4]">
                 A little clarity about how DAYMARK works and what to expect.
               </p>
             </div>
@@ -283,16 +283,16 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="bg-[#0C1635] px-5 pb-20 sm:px-8 sm:pb-24">
+        <section className="bg-[#0A1020] px-5 pb-20 sm:px-8 sm:pb-24">
           <div className="mx-auto flex max-w-[1180px] flex-col items-start justify-between gap-8 rounded-[24px] border border-[#30416D] bg-[#24376B] px-7 py-10 sm:px-10 sm:py-12 md:flex-row md:items-center">
             <div className="max-w-xl">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#8294FF]">Start with today</p>
-              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#EEF3FF] sm:text-4xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.19em] text-[#9AABFF]">Start with today</p>
+              <h2 className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.045em] text-[#F3F6FF] sm:text-4xl">
                 Give the important things a place.
               </h2>
               <p className="mt-3 max-w-lg text-sm leading-7 text-[#B8C5E2]">Bring your day into focus and build from there.</p>
             </div>
-            <Link href="/app" className="group inline-flex h-12 shrink-0 items-center gap-3 rounded-lg bg-[#8294FF] px-5 text-sm font-semibold text-[#0C1635] transition-colors hover:bg-[#7789F7]">
+            <Link href="/app" className="group inline-flex h-12 shrink-0 items-center gap-3 rounded-lg bg-[#9AABFF] px-5 text-sm font-semibold text-[#0A1020] transition-colors hover:bg-[#7789F7]">
               Open DAYMARK
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </Link>
