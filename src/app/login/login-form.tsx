@@ -6,7 +6,6 @@ import { api, type Session } from "@/lib/hooks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Logo } from "@/components/life-os/life-wheel";
 import { cn } from "@/lib/utils";
 
 type Step = "auth" | "verify" | "qr";
@@ -51,17 +50,16 @@ export function LoginForm({ qr, next, register }: { qr: string; next: string; re
   const alert = error && <p role="alert" className="text-sm text-destructive">{error}</p>;
 
   return (
-    <main className="relative flex min-h-dvh items-center justify-center bg-background px-5 py-12">
-      <div className="w-full max-w-sm">
-        <Link href="/" className="mb-8 inline-flex items-center gap-3 rounded">
-          <Logo className="h-9 w-9" />
-          <span className="font-display text-xl font-semibold tracking-tight">Life OS</span>
+    <main className="relative flex min-h-dvh items-start justify-center bg-background px-4 py-10 sm:items-center sm:px-6 sm:py-14">
+      <div className="w-full max-w-md">
+        <Link href="/" aria-label="DAYMARK home" className="mb-8 inline-flex items-center rounded font-display text-xl font-bold tracking-[-0.045em] text-foreground">
+          DAYMARK<span aria-hidden="true" className="ml-1.5 mt-1 size-1.5 rounded-full bg-primary" />
         </Link>
 
         {step === "qr" && (
           <>
             <h1 className="text-3xl font-semibold">Sign in on this device?</h1>
-            <p className="mt-2 text-muted-foreground">You scanned a code from Life OS on another device. It works once.</p>
+            <p className="mt-2 text-muted-foreground">You scanned a code from DAYMARK on another device. It works once.</p>
             <div className="mt-6 space-y-4">
               {alert}
               <Button className="h-11 w-full" disabled={!!busy} onClick={() => send("qr", "/api/auth/qr-login", { action: "confirm", token: qr })}>{busy ? "Signing in…" : "Sign in"}</Button>
@@ -85,34 +83,42 @@ export function LoginForm({ qr, next, register }: { qr: string; next: string; re
 
         {step === "auth" && (
           <>
-            <h1 className="text-3xl font-semibold">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+            <div className="mb-7">
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {mode === "login" ? "Sign in to pick up where you left off." : "Create your personal DAYMARK space."}
+              </p>
+            </div>
             {server.registration && (
-              <p className="mt-2 text-muted-foreground">
+              <p className="mb-7 text-sm text-muted-foreground">
                 {mode === "login" ? "New here? " : "Already have one? "}
                 <button type="button" onClick={() => { setMode(mode === "login" ? "register" : "login"); setError(""); }} className="font-medium text-primary underline underline-offset-4">
                   {mode === "login" ? "Create an account" : "Sign in"}
                 </button>
               </p>
             )}
-            <form className="mt-6 space-y-4" onSubmit={(e) => { e.preventDefault(); send("auth", `/api/auth/${mode}`, form); }}>
-              {mode === "register" && <div className="space-y-1.5"><Label htmlFor="name">Name (optional)</Label><Input {...field("name")} autoComplete="name" /></div>}
-              <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input {...field("email")} type="email" required autoComplete="email" /></div>
-              <div className="space-y-1.5">
-                <div className="flex justify-between">
+            <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); send("auth", `/api/auth/${mode}`, form); }}>
+              {mode === "register" && <div className="space-y-2"><Label htmlFor="name">Name <span className="font-normal text-muted-foreground">(optional)</span></Label><Input {...field("name")} autoComplete="name" className="h-12 bg-card" /></div>}
+              <div className="space-y-2"><Label htmlFor="email">Email address</Label><Input {...field("email")} type="email" required autoComplete="email" placeholder="you@example.com" className="h-12 bg-card" /></div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-3">
                   <Label htmlFor="password">Password</Label>
-                  <button type="button" onClick={() => setShow(!show)} className="text-sm text-muted-foreground hover:text-foreground">{show ? "Hide" : "Show"}</button>
-                  {mode === "login" && <Link href="/forgot-password" className="text-sm text-primary underline underline-offset-4">Forgot password?</Link>}
+                  {mode === "login" && <Link href="/forgot-password" className="text-sm font-medium text-primary underline-offset-4 hover:underline">Forgot password?</Link>}
                 </div>
-                <Input {...field("password")} type={show ? "text" : "password"} required minLength={mode === "register" ? 8 : undefined} autoComplete={mode === "login" ? "current-password" : "new-password"} />
-                {mode === "register" && <p className="text-sm text-muted-foreground">At least 8 characters.</p>}
+                <div className="relative">
+                  <Input {...field("password")} type={show ? "text" : "password"} required minLength={mode === "register" ? 8 : undefined} autoComplete={mode === "login" ? "current-password" : "new-password"} className="h-12 bg-card pr-16" />
+                  <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="absolute inset-y-0 right-3 text-sm font-medium text-muted-foreground hover:text-foreground">{show ? "Hide" : "Show"}</button>
+                </div>
+                {mode === "register" && <p className="text-xs text-muted-foreground">Use at least 8 characters.</p>}
               </div>
               {alert}
-              <Button type="submit" className="h-11 w-full" disabled={!!busy}>{busy === "auth" ? "One moment…" : mode === "login" ? "Sign in" : "Create account"}</Button>
+              <Button type="submit" className="mt-2 h-12 w-full text-sm font-semibold" disabled={!!busy}>{busy === "auth" ? "One moment…" : mode === "login" ? "Sign in" : "Create account"}</Button>
             </form>
             {server.demo && (
-              <div className={cn("mt-6 border-t border-border pt-6")}>
-                <Button variant="outline" className="h-11 w-full" disabled={!!busy} onClick={() => send("demo", "/api/auth/login", { demo: true })}>{busy === "demo" ? "Preparing the demo…" : "Try the demo"}</Button>
-                <p className="mt-2 text-sm text-muted-foreground">Opens a shared account with sample data. Other visitors can see what you type there.</p>
+              <div className="mt-7 border-t border-border pt-6">
+                <p className="mb-4 text-center text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">Or explore DAYMARK first</p>
+                <Button variant="outline" className="h-12 w-full" disabled={!!busy} onClick={() => send("demo", "/api/auth/login", { demo: true })}>{busy === "demo" ? "Preparing the demo…" : "Try the demo"}</Button>
+                <p className="mt-3 text-center text-xs leading-5 text-muted-foreground">The demo uses shared sample data. Avoid entering personal or sensitive information.</p>
               </div>
             )}
           </>
