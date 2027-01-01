@@ -45,7 +45,7 @@ export function DashboardView() {
   ].filter(Boolean).join(", ");
 
   return (
-    <div className="space-y-6 lg:space-y-8">
+    <div className="space-y-7 lg:space-y-9">
       <header>
         <h1 className="text-4xl font-semibold sm:text-5xl">{format(now, "EEEE, d MMMM")}</h1>
         <p className="mt-2 text-muted-foreground">{isLoading ? "\u00a0" : `${summary}.`}</p>
