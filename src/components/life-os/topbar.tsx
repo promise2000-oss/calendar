@@ -28,7 +28,7 @@ export function Topbar() {
   }
 
   return (
-    <header className="z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-4 sm:px-6 lg:px-8">
+    <header className="z-30 flex h-[4.5rem] shrink-0 items-center gap-3 border-b border-border/70 bg-background/75 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
       {/* Search */}
       <Popover open={open && q.length > 0} onOpenChange={setOpen}>
         <PopoverAnchor asChild>
@@ -42,7 +42,7 @@ export function Topbar() {
               onChange={(e) => updateSearch(e.target.value)}
               onFocus={() => setOpen(q.length > 0)}
               placeholder="Search"
-              className="h-9 border-transparent bg-muted pl-9 pr-12 [&::-webkit-search-cancel-button]:hidden"
+              className="h-10 rounded-xl border border-border/70 bg-card/80 pl-9 pr-12 shadow-sm [&::-webkit-search-cancel-button]:hidden"
             />
             <kbd className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-border bg-background sm:block px-1.5 py-0.5 text-xs text-muted-foreground">
               /
@@ -103,7 +103,7 @@ export function Topbar() {
       <div className="ml-auto flex items-center gap-2">
         <FocusRunner />
 
-        <Button onClick={() => setQuickCaptureOpen(true)} className="hidden h-9 md:inline-flex">
+        <Button onClick={() => setQuickCaptureOpen(true)} className="hidden h-10 rounded-xl px-4 shadow-sm md:inline-flex">
           <Icon name="Plus" /> Quick add
           <kbd className="text-xs opacity-70">⌘K</kbd>
         </Button>
