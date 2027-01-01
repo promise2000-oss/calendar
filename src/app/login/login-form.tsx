@@ -54,7 +54,7 @@ export function LoginForm({ qr, next, register }: { qr: string; next: string; re
     <main className="relative flex min-h-dvh items-start justify-center bg-background px-4 py-10 sm:items-center sm:px-6 sm:py-14">
       <div className="w-full max-w-md">
         <Link href="/" aria-label="DAYMARK home" className="mb-8 inline-flex items-center rounded font-display text-xl font-bold tracking-[-0.045em] text-foreground">
-          DAYMARK<span aria-hidden="true" className="ml-1.5 mt-1 size-1.5 rounded-full bg-primary" />
+          DAYMARK
         </Link>
 
         {step === "qr" && (
