@@ -115,7 +115,7 @@ export function Shell({ place }: { place: Place }) {
 
   const View = VIEWS[view];
   return (
-    <div className="flex h-dvh overflow-hidden bg-background">
+    <div className="daymark-app flex h-dvh overflow-hidden bg-background">
       <a href="#main" className="sr-only z-50 rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:absolute focus:left-3 focus:top-3">
         Skip to content
       </a>
@@ -123,7 +123,7 @@ export function Shell({ place }: { place: Place }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
         <main id="main" ref={main} tabIndex={-1} className="min-h-0 flex-1 overflow-y-auto outline-none">
-          <div className="mx-auto w-full max-w-7xl px-5 pb-24 pt-7 sm:px-7 lg:px-10 lg:pt-9">
+          <div className="mx-auto w-full max-w-[1440px] px-5 pb-24 pt-8 sm:px-7 lg:px-10 lg:pt-10">
             {!ready ? <ViewSkeleton {...place} /> : View ? <View /> : <DomainView key={view} domainKey={view} />}
           </div>
         </main>
