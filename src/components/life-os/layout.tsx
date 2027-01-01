@@ -47,10 +47,10 @@ export function SectionCard({
   bodyClassName?: string;
 }) {
   return (
-    <section className={cn("rounded-xl border border-border/70 bg-card p-4 shadow-[0_1px_2px_rgba(41,43,39,0.025)] sm:p-5", className)}>
+    <section className={cn("group rounded-2xl border border-border/80 bg-card/90 p-4 shadow-[0_14px_42px_-32px_rgba(0,0,0,0.75)] transition-colors hover:border-primary/25 sm:p-5", className)}>
       {title && (
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-semibold">{title}</h2>
+          <h2 className="font-display text-[15px] font-semibold tracking-[-0.02em]">{title}</h2>
           {action}
         </div>
       )}
