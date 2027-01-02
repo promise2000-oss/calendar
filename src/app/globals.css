@@ -39,32 +39,32 @@
 
 :root {
   color-scheme: dark;
-  --radius: 1rem;
-  --background: #0A1020;
-  --foreground: #F3F6FF;
-  --card: #121C31;
-  --card-foreground: #F3F6FF;
-  --popover: #17243C;
-  --popover-foreground: #F3F6FF;
-  --primary: #9AABFF;
-  --primary-foreground: #10172D;
-  --secondary: #1A2943;
-  --secondary-foreground: #E5EBFF;
-  --muted: #16233A;
-  --muted-foreground: #9AA9C4;
-  --accent: #24365A;
-  --accent-foreground: #EDF2FF;
-  --destructive: #FF7E91;
-  --border: #283852;
-  --input: #344766;
-  --ring: #55D9E8;
-  --now: #55D9E8;
-  --now-fill: #173B4B;
-  --mind: #B29BFF;
-  --network: #55D9E8;
-  --growth: #B9E986;
-  --joy: #FFC28C;
-  --sidebar: #0D1729;
+  --radius: 1.1rem;
+  --background: #120D09;
+  --foreground: #FFF8F0;
+  --card: #1E1510;
+  --card-foreground: #FFF8F0;
+  --popover: #291B12;
+  --popover-foreground: #FFF8F0;
+  --primary: #FF9D00;
+  --primary-foreground: #1A0D00;
+  --secondary: #332014;
+  --secondary-foreground: #FFF0DD;
+  --muted: #291B12;
+  --muted-foreground: #C6AD96;
+  --accent: #482A16;
+  --accent-foreground: #FFF3E5;
+  --destructive: #FF684A;
+  --border: #4B2D1A;
+  --input: #684323;
+  --ring: #FFB52E;
+  --now: #FFB52E;
+  --now-fill: #56300B;
+  --mind: #FF7838;
+  --network: #FFC247;
+  --growth: #FF9B45;
+  --joy: #FFD36A;
+  --sidebar: #180F0A;
 }
 
 @layer base {
@@ -77,7 +77,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(ellipse at 8% -10%, rgba(113, 132, 255, 0.14), transparent 38%), radial-gradient(ellipse at 96% 12%, rgba(85, 217, 232, 0.08), transparent 28%);
+    background-image: radial-gradient(ellipse at 8% -10%, rgba(255, 157, 0, 0.16), transparent 38%), radial-gradient(ellipse at 96% 12%, rgba(255, 104, 40, 0.10), transparent 30%);
     background-attachment: fixed;
   }
   h1,
@@ -437,7 +437,7 @@
 
 
 /* DAYMARK unified product language */
-:root { --surface-raised: #17243A; --surface-soft: #101B2E; }
+:root { --surface-raised: #332014; --surface-soft: #1A100A; }
 ::selection { background: color-mix(in oklab, var(--primary) 35%, transparent); color: var(--foreground); }
 body { min-height: 100dvh; }
 button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
@@ -448,3 +448,18 @@ main#main > div { padding-top: clamp(1.5rem, 3vw, 2.75rem); }
 @media (max-width: 767px) {
   main#main > div { padding-left: 1rem; padding-right: 1rem; padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
 }
+
+
+/* DAYMARK Ember identity — derived from the supplied brand artwork. */
+:root { --brand-ember: #FF9D00; --brand-flame: #FF6A00; --brand-gold: #FFC247; --brand-ink: #120D09; }
+[class*="bg-[#0A1020]"] { background-color: var(--background) !important; }
+[class*="bg-[#121C31]"] { background-color: var(--card) !important; }
+[class*="bg-[#17243C]"] { background-color: var(--popover) !important; }
+[class*="bg-[#1A2943]"], [class*="bg-[#24365A]"] { background-color: var(--secondary) !important; }
+[class*="bg-[#9AABFF]"] { background-color: var(--primary) !important; }
+[class*="hover:bg-[#7789F7]"]:hover { background-color: #E98A00 !important; }
+[class*="text-[#9AABFF]"] { color: var(--primary) !important; }
+[class*="text-[#F3F6FF]"], [class*="text-[#E6EDFF]"] { color: var(--foreground) !important; }
+[class*="text-[#B0BEDC]"], [class*="text-[#9AA9C4]"], [class*="text-[#8193B8]"] { color: var(--muted-foreground) !important; }
+[class*="border-[#283852]"], [class*="border-[#344766]"] { border-color: var(--border) !important; }
+::selection { background: color-mix(in oklab, var(--primary) 42%, transparent); color: var(--foreground); }
