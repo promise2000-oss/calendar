@@ -51,9 +51,9 @@ export function LoginForm({ qr, next, register }: { qr: string; next: string; re
   const alert = error && <p role="alert" className="text-sm text-destructive">{error}</p>;
 
   return (
-    <main className="relative flex min-h-dvh items-start justify-center bg-background px-4 py-10 sm:items-center sm:px-6 sm:py-14">
-      <div className="w-full max-w-md">
-        <Link href="/" aria-label="DAYMARK home" className="mb-8 inline-flex items-center rounded font-display text-xl font-bold tracking-[-0.045em] text-foreground">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-background px-4 py-8 sm:px-6 sm:py-12">
+      <div className="relative z-10 w-full max-w-md rounded-[2rem] border border-border/80 bg-card/90 p-6 shadow-[0_30px_100px_-45px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-9">
+        <Link href="/" aria-label="DAYMARK home" className="mb-9 inline-flex items-center rounded font-display text-xl font-bold tracking-[-0.055em] text-foreground">
           DAYMARK
         </Link>
 
@@ -85,7 +85,7 @@ export function LoginForm({ qr, next, register }: { qr: string; next: string; re
         {step === "auth" && (
           <>
             <div className="mb-7">
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+              <h1 className="font-display text-3xl font-semibold tracking-[-0.05em] sm:text-[2.65rem]">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 {mode === "login" ? "Sign in to pick up where you left off." : "Create your personal DAYMARK space."}
               </p>
