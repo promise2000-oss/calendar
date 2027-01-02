@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { DOMAINS, type DomainKey } from "@/lib/constants";
 import { hue } from "@/lib/site-colors";
 import { cn } from "@/lib/utils";
@@ -21,9 +22,9 @@ export function slice(i: number, inner: number, outer: number, gap: number) {
 /** The mark: eight parts of a life, one wheel. */
 export function Logo({ className = "h-7 w-7" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      {DOMAINS.map((d, i) => <path key={d.key} d={slice(i, 17, 48, 6)} fill={d.color} />)}
-    </svg>
+    <span className={cn("relative inline-block shrink-0 overflow-hidden rounded-full bg-[#120D09]", className)} aria-hidden="true">
+      <Image src="/daymark-brand.png" alt="" fill sizes="40px" className="object-cover object-[20%_50%]" priority />
+    </span>
   );
 }
 

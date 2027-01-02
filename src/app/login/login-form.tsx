@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { api, type Session } from "@/lib/hooks";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -53,8 +54,8 @@ export function LoginForm({ qr, next, register }: { qr: string; next: string; re
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-background px-4 py-8 sm:px-6 sm:py-12">
       <div className="relative z-10 w-full max-w-md rounded-[2rem] border border-border/80 bg-card/90 p-6 shadow-[0_30px_100px_-45px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-9">
-        <Link href="/" aria-label="DAYMARK home" className="mb-9 inline-flex items-center rounded font-display text-xl font-bold tracking-[-0.055em] text-foreground">
-          DAYMARK
+        <Link href="/" aria-label="DAYMARK home" className="mb-9 inline-flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <span className="relative block h-14 w-[12.5rem] overflow-hidden rounded-md"><Image src="/daymark-brand.png" alt="DAYMARK" fill sizes="200px" className="object-cover" priority /></span>
         </Link>
 
         {step === "qr" && (
