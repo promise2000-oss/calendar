@@ -2,7 +2,7 @@
 
 import { format } from "date-fns";
 import { useLifeOS } from "@/store/life-os";
-import { useStats, useItems, useProjects, useReviews } from "@/lib/hooks";
+import { useStats, useItems, useProjects, useReviews, useSession } from "@/lib/hooks";
 import { daysFromToday, fmtDate } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -20,12 +20,16 @@ const count = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 export function DashboardView() {
   const { setView, openProject } = useLifeOS();
+  const { data: session } = useSession();
   const { data: stats, isLoading: statsLoading } = useStats();
   const { data: taskData, isLoading } = useItems({ type: "task", status: "active" });
   const { data: projectData, isLoading: projectsLoading } = useProjects();
   const { data: reviewData } = useReviews();
 
   const now = new Date();
+  const hour = now.getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const firstName = session?.name?.trim().split(/\s+/)[0];
   const tasks = (taskData?.items ?? [])
     .filter((t) => t.dueDate)
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || b.priority - a.priority);
@@ -45,10 +49,13 @@ export function DashboardView() {
   ].filter(Boolean).join(", ");
 
   return (
-    <div className="space-y-7 lg:space-y-9">
-      <header>
-        <h1 className="text-4xl font-semibold sm:text-5xl">{format(now, "EEEE, d MMMM")}</h1>
-        <p className="mt-2 text-muted-foreground">{isLoading ? "\u00a0" : `${summary}.`}</p>
+    <div className="space-y-6 lg:space-y-8">
+      <header className="space-y-2">
+        <p className="text-sm font-medium text-primary">{format(now, "EEEE, d MMMM")}</p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          {greeting}{firstName ? `, ${firstName}` : ""}.
+        </h1>
+        <p className="text-muted-foreground">{isLoading ? "\u00a0" : `${summary}.`}</p>
       </header>
 
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
