@@ -46,8 +46,8 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         onNavigate?.();
       }}
       className={cn(
-        "flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1 text-sm",
-        view === key ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:bg-accent/60 hover:text-foreground",
+        "group flex min-h-10 items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all",
+        view === key ? "bg-accent text-foreground shadow-[inset_2px_0_0_var(--primary)]" : "text-muted-foreground hover:bg-accent/55 hover:text-foreground",
       )}
     >
       {children}
@@ -56,7 +56,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <>
-      <div className="flex h-14 shrink-0 items-center gap-2.5 px-4">
+      <div className="flex h-[4.5rem] shrink-0 items-center gap-3 border-b border-border/70 px-5">
         <Logo />
         <span className="font-display text-lg font-semibold tracking-tight">DAYMARK</span>
       </div>
@@ -131,11 +131,11 @@ export function Sidebar() {
 
   return (
     <>
-      <aside className="hidden h-full w-60 shrink-0 flex-col border-r border-border bg-sidebar md:flex">
+      <aside className="hidden h-full w-[17rem] shrink-0 flex-col border-r border-border/80 bg-sidebar md:flex">
         <SidebarContent />
       </aside>
 
-      <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border bg-sidebar pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-border/80 bg-sidebar/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_40px_rgba(0,0,0,0.2)] backdrop-blur-xl md:hidden">
         {TABS.slice(0, 2).map((t) => (
           <button key={t.key} onClick={() => setView(t.key)} aria-current={view === t.key ? "page" : undefined} className={cn(tab, view === t.key ? "text-primary" : "text-muted-foreground")}>
             <Icon name={t.icon} className="h-5 w-5" /> {t.name}
