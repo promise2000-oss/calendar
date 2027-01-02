@@ -10,7 +10,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-[#283852]/80 bg-[#0A1020]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[4.5rem] max-w-[1320px] items-center gap-5 px-5 sm:px-8">
         <Link href="/" aria-label="DAYMARK home" className="flex shrink-0 items-center gap-2.5 rounded font-display text-xl font-semibold tracking-[-0.035em] text-[#F3F6FF]">
-          <span>DAYMARK</span>
+          <span className="relative block h-10 w-[9.5rem] overflow-hidden rounded-md"><Image src="/daymark-brand.png" alt="DAYMARK" fill sizes="152px" className="object-cover" priority /></span>
         </Link>
 
         <nav aria-label="Main" className="ml-auto flex items-center gap-1 text-sm font-medium sm:gap-2">
@@ -50,7 +50,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1fr_1fr] md:py-14">
         <div className="max-w-sm">
           <Link href="/" aria-label="DAYMARK home" className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-[-0.03em] text-[#F3F6FF]">
-            DAYMARK
+            <span className="relative block h-9 w-[8.5rem] overflow-hidden rounded-md"><Image src="/daymark-brand.png" alt="DAYMARK" fill sizes="136px" className="object-cover" /></span>
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-7 text-[#9AA9C4]">
             A calmer place to organise your days, keep your plans close and see the progress you are making.
