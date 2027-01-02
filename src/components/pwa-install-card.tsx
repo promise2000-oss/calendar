@@ -8,13 +8,17 @@ type InstallPrompt = Event & { prompt: () => Promise<void>; userChoice: Promise<
 
 export function PWAInstallCard() {
   const [prompt, setPrompt] = useState<InstallPrompt | null>(null);
-  const [installed, setInstalled] = useState(() => typeof window !== "undefined" && (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    Boolean((navigator as Navigator & { standalone?: boolean }).standalone)
-  ));
-  const [ios] = useState(() => typeof navigator !== "undefined" && /iphone|ipad|ipod/i.test(navigator.userAgent));
+  // Keep server and first client render identical; browser-only state is read after hydration.
+  const [installed, setInstalled] = useState(false);
+  const [ios, setIos] = useState(false);
 
   useEffect(() => {
+    setInstalled(
+      window.matchMedia("(display-mode: standalone)").matches ||
+      Boolean((navigator as Navigator & { standalone?: boolean }).standalone)
+    );
+    setIos(/iphone|ipad|ipod/i.test(navigator.userAgent));
+
     const beforeInstall = (event: Event) => {
       event.preventDefault();
       setPrompt(event as InstallPrompt);
